@@ -1,0 +1,16 @@
+# O Asaas não envia token do Supabase, então o webhook não exige JWT
+# (ele é protegido pelo ASAAS_WEBHOOK_TOKEN). As outras funções recebem a chave anon do site.
+[functions.webhook-asaas]
+verify_jwt = false
+
+[functions.criar-pedido]
+verify_jwt = true
+
+[functions.status-pedido]
+verify_jwt = true
+
+[functions.validar-ingresso]
+verify_jwt = true
+
+[functions.registrar-interesse]
+verify_jwt = true

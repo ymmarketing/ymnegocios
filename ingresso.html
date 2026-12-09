@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu ingresso · Aulão Pilates</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Lora:ital,wght@1,500&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF4EA;color:#1B2433;font:16px/1.5 "DM Sans",sans-serif;display:grid;place-items:start center;padding:32px 16px}
+main{width:min(480px,100%)}h1{font:800 28px Montserrat,sans-serif;color:#1E3A5F;margin:0}h1 i{font:italic 500 24px Lora,serif;color:#B8501E}
+.t{background:#fff;border:2px dashed #F2925A;border-radius:18px;padding:20px;text-align:center;margin-top:16px}.qr{display:flex;justify-content:center;margin:12px 0}
+.c{font:700 18px ui-monospace,monospace}.m{color:#4B5563;font-size:14px}a{color:#1E3A5F;font-weight:700}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><main>
+  <h1>AULÃO PILATES <i>versão verão</i></h1>
+  <p id="msg">Carregando seu ingresso…</p>
+  <div id="lista"></div>
+  <p class="m">Sábado, 23/01/2027 · chegada a partir das 7h30. Mostre o QR code na entrada.</p>
+  <p><a href="/">Voltar ao site</a></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/config.js"></script>
+<script>
+{
+const q=new URLSearchParams(location.search),pedido=q.get('pedido'),t=q.get('t');
+const msg=document.getElementById('msg'),lista=document.getElementById('lista');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tentativas=0;
+async function carregar(){
+  if(!pedido||!t){msg.textContent='Link incompleto. Use o link que chegou no seu e-mail.';return}
+  try{
+    const r=await fetch(`${CONFIG.supabaseUrl}/functions/v1/status-pedido?pedido=${encodeURIComponent(pedido)}&t=${encodeURIComponent(t)}`,{headers:{apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`}});
+    const s=await r.json();
+    if(!r.ok){msg.textContent=s.erro||'Pedido não encontrado.';return}
+    if(s.status!=='pago'){msg.textContent=s.status==='pendente'?'Aguardando a confirmação do pagamento. Esta página atualiza sozinha.':'Este pedido foi cancelado.';if(s.status==='pendente'&&tentativas++<60)setTimeout(carregar,5000);return}
+    msg.textContent=`Pagamento confirmado. ${s.codigos.length>1?'Seus ingressos':'Seu ingresso'}:`;
+    lista.innerHTML=s.codigos.map((c,i)=>`<div class="t"><b>${esc(s.titular)}</b>${s.codigos.length>1?` · ${i+1} de ${s.codigos.length}`:''}<div class="qr" id="q${i}"></div><div class="c">${esc(c)}</div></div>`).join('');
+    s.codigos.forEach((c,i)=>new QRCode(document.getElementById('q'+i),{text:c,width:200,height:200}));
+    window.va('event',{name:'ingresso_aberto',data:{tipo:s.tipo}});
+  }catch(e){msg.textContent='Sem conexão agora. Tente de novo em instantes.'}
+}
+carregar();
+}
+</script>
+</body>
+</html>

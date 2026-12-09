@@ -1,0 +1,8 @@
+{
+  "cleanUrls": false,
+  "headers": [
+    { "source": "/checkin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/ingresso.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/config.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
