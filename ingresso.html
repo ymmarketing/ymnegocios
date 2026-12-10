@@ -11,6 +11,7 @@ body{margin:0;background:#FBF4EA;color:#1B2433;font:16px/1.5 "DM Sans",sans-seri
 main{width:min(480px,100%)}h1{font:800 28px Montserrat,sans-serif;color:#1E3A5F;margin:0}h1 i{font:italic 500 24px Lora,serif;color:#B8501E}
 .t{background:#fff;border:2px dashed #F2925A;border-radius:18px;padding:20px;text-align:center;margin-top:16px}.qr{display:flex;justify-content:center;margin:12px 0}
 .c{font:700 18px ui-monospace,monospace}.m{color:#4B5563;font-size:14px}a{color:#1E3A5F;font-weight:700}
+.b{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #1E3A5F;background:#fff;color:#1E3A5F;font:700 15px "DM Sans",sans-serif;cursor:pointer}.b:disabled{opacity:.5}.tp{display:inline-block;font-size:13px;font-weight:700;background:#FBF4EA;border-radius:99px;padding:2px 10px;margin-bottom:4px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -19,7 +20,9 @@ main{width:min(480px,100%)}h1{font:800 28px Montserrat,sans-serif;color:#1E3A5F;
   <h1>AULÃO <small style="font:400 14px &quot;DM Sans&quot;,sans-serif;text-transform:lowercase">de</small> PILATES <i>edição verão</i></h1>
   <p id="msg">Carregando seu ingresso…</p>
   <div id="lista"></div>
-  <p class="m">Sábado, 23/01/2027 · chegada a partir das 7h30. Mostre o QR code na entrada.</p>
+  <p id="acoes" hidden><button class="b" type="button" id="reenviar">Reenviar para o meu e-mail</button></p><p id="rmsg" class="m" aria-live="polite"></p>
+  <p class="m">Sábado, 23/01/2027 · chegada a partir das 7h30 · Arena Comercial, R. Américo Magalhães, 375 · Barreiro. Cada QR code vale uma entrada.</p>
+  <p id="sup" class="m"></p>
   <p><a href="/">Voltar ao site</a></p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -30,19 +33,33 @@ const q=new URLSearchParams(location.search),pedido=q.get('pedido'),t=q.get('t')
 const msg=document.getElementById('msg'),lista=document.getElementById('lista');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tentativas=0;
+const H={apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`};
+const NOMES={participante:'Participante',visitante:'Visitante'};
+const sup=n=>{if(n)document.getElementById('sup').innerHTML=`Algum problema? Fale com a gente no <a href="https://wa.me/${esc(n)}" target="_blank" rel="noopener">WhatsApp de suporte</a>.`};
+if(CONFIG.suporteWhatsApp)sup(CONFIG.suporteWhatsApp);
 async function carregar(){
   if(!pedido||!t){msg.textContent='Link incompleto. Use o link que chegou no seu e-mail.';return}
   try{
-    const r=await fetch(`${CONFIG.supabaseUrl}/functions/v1/status-pedido?pedido=${encodeURIComponent(pedido)}&t=${encodeURIComponent(t)}`,{headers:{apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`}});
+    const r=await fetch(`${CONFIG.supabaseUrl}/functions/v1/status-pedido?pedido=${encodeURIComponent(pedido)}&t=${encodeURIComponent(t)}${tentativas%3===0?'&conferir=1':''}`,{headers:H});
     const s=await r.json();
     if(!r.ok){msg.textContent=s.erro||'Pedido não encontrado.';return}
-    if(s.status!=='pago'){msg.textContent=s.status==='pendente'?'Aguardando a confirmação do pagamento. Esta página atualiza sozinha.':'Este pedido foi cancelado.';if(s.status==='pendente'&&tentativas++<60)setTimeout(carregar,5000);return}
-    msg.textContent=`Pagamento confirmado. ${s.codigos.length>1?'Seus ingressos':'Seu ingresso'}:`;
-    lista.innerHTML=s.codigos.map((c,i)=>`<div class="t"><b>${esc(s.titular)}</b>${s.codigos.length>1?` · ${i+1} de ${s.codigos.length}`:''}<div class="qr" id="q${i}"></div><div class="c">${esc(c)}</div></div>`).join('');
-    s.codigos.forEach((c,i)=>new QRCode(document.getElementById('q'+i),{text:c,width:200,height:200}));
-    window.va('event',{name:'ingresso_aberto',data:{tipo:s.tipo}});
-  }catch(e){msg.textContent='Sem conexão agora. Tente de novo em instantes.'}
+    sup(s.suporte);
+    if(s.status!=='pago'){msg.textContent=s.status==='pendente'?'Aguardando a confirmação do pagamento. Esta página atualiza sozinha.':s.status==='reembolsado'?'Este pedido foi reembolsado.':'Este pedido foi cancelado.';if(s.status==='pendente'&&tentativas++<120)setTimeout(carregar,5000);return}
+    const L=s.ingressos||[];
+    msg.textContent=`Pagamento confirmado. ${L.length>1?`Seus ${L.length} ingressos`:'Seu ingresso'} (também enviados para ${s.email}):`;
+    lista.innerHTML=L.map((g,i)=>`<div class="t"><span class="tp">${esc(NOMES[g.tipo]||g.tipo)}</span><div><b>${esc(s.titular)}</b>${L.length>1?` · ${i+1} de ${L.length}`:''}</div><div class="qr" id="q${i}"></div><div class="c">${esc(g.codigo)}</div></div>`).join('');
+    L.forEach((g,i)=>{try{new QRCode(document.getElementById('q'+i),{text:g.codigo,width:200,height:200})}catch(_){}});
+    document.getElementById('acoes').hidden=false;
+    window.va('event',{name:'ingresso_aberto',data:{qtd:L.length}});
+  }catch(e){msg.textContent='Sem conexão agora. Tente de novo em instantes.';if(tentativas++<120)setTimeout(carregar,8000)}
 }
+document.getElementById('reenviar').addEventListener('click',async e=>{
+  const b=e.target,rm=document.getElementById('rmsg');b.disabled=true;rm.textContent='Enviando…';
+  try{const r=await fetch(`${CONFIG.supabaseUrl}/functions/v1/reenviar-ingresso`,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({pedido,t})});const j=await r.json();
+    rm.textContent=r.ok?`Enviado para ${j.email}. Confira também spam e promoções.`:(j.erro||'Não foi possível enviar agora.');window.va('event',{name:'reenvio_ingresso',data:{ok:r.ok}})}
+  catch(_){rm.textContent='Sem conexão agora. Tente de novo em instantes.'}
+  setTimeout(()=>b.disabled=false,30000);
+});
 carregar();
 }
 </script>

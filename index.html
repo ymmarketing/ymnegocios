@@ -84,9 +84,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
       <p>Uma manhã ao ar livre na Arena Comercial, com a fisioterapeuta Nayara Cortez. Aulão de pilates para todos os níveis, aula coletiva surpresa, kit de boas-vindas, sorteios e café da manhã.</p>
       <div class="cta"><a class="btn b1" href="#ingressos" data-ev="cta_hero">Garantir meu ingresso</a><a class="btn b2" href="#programacao">Ver programação</a></div>
     </div>
-    <figure class="photo" style="margin:0">
-      <img src="img/nayara-arena.jpg" alt="Nayara Cortez de braços abertos no gramado da Arena Comercial, onde será o aulão">
-      <svg viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 104 Q50 92 105 104" fill="none" stroke="#fff" stroke-width=".8" opacity=".85"/><circle cx="50" cy="118" r="14" fill="none" stroke="#fff" stroke-width=".8" opacity=".85"/></svg>
+    <figure class="duo hero-duo" style="margin:0">
+      <img src="img/nayara-canoa.jpg" alt="Nayara na posição de canoa do pilates no gramado da Arena Comercial">
+      <img src="img/nayara-prancha.jpg" alt="Nayara em prancha invertida no gramado da Arena Comercial">
     </figure>
   </div>
   <div class="wrap facts">
@@ -125,10 +125,12 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .quem h2{color:#fff}.quem h2 em{color:#FFC98F}.quem p{color:#DCE7F2;font-size:17px;max-width:36em}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.duo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;display:block}.duo img:last-child{margin-top:40px}.selo{width:96px;height:96px;display:block;margin-bottom:18px}
 .quem a{color:#FFC98F;font-weight:700}
+.foto-quem img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.hero-duo{position:relative;z-index:1}.hero-duo img{aspect-ratio:3/4.4;box-shadow:0 30px 60px -30px rgba(30,58,95,.55)}.hero-duo img:last-child{margin-top:56px}
 @media(max-width:760px){.quem .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band quem" id="quem"><div class="wrap">
-  <div class="duo"><img src="img/nayara-canoa.jpg" alt="Nayara na posição de canoa do pilates no gramado da arena"><img src="img/nayara-prancha.jpg" alt="Nayara em prancha invertida no gramado da arena"></div>
+  <figure class="foto-quem" style="margin:0"><img src="img/nayara-arena.jpg" alt="Nayara Cortez de braços abertos no gramado da Arena Comercial, onde será o aulão"></figure>
   <div>
     <img class="selo" src="img/logo-nayara-branco.svg" alt="Logo Nayara Cortez Fisioterapia e Pilates">
     <h2>Quem conduz <em>o aulão</em></h2>
@@ -234,6 +236,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <details><summary>Posso cancelar a compra?</summary><p>Sim, em até 7 dias após a compra, com reembolso integral, como prevê o Código de Defesa do Consumidor.</p></details>
   <details><summary>Como funciona a entrada?</summary><p>Mostre o QR code do ingresso no celular ou impresso. Cada QR code vale uma entrada. Na recepção, participantes e visitantes recebem uma pulseira de identificação.</p></details>
   <details><summary>Qual a diferença entre participante e visitante?</summary><p>O participante faz o aulão e a aula coletiva, recebe o kit de boas-vindas, toma o café da manhã e concorre aos sorteios. O visitante acompanha o evento, visita os stands e toma o café da manhã no horário do café, sem kit, aulas ou sorteios.</p></details>
+  <details><summary>Posso comprar para outras pessoas?</summary><p>Pode. Na mesma compra você escolhe quantos ingressos de participante e de visitante quiser (até 5 de cada). Sai um QR code para cada pessoa, e todos chegam no e-mail de quem comprou.</p></details>
+  <details><summary>Paguei e não recebi o e-mail. E agora?</summary><p>Os ingressos aparecem na tela logo que o pagamento é confirmado e ficam salvos no link da página do ingresso. Confira a caixa de spam e promoções. Na página do ingresso há um botão para reenviar o e-mail. Se ainda assim não chegar, fale com a gente pelo WhatsApp de suporte.</p></details>
+  <details><summary>Quais as formas de pagamento?</summary><p>Pix, com confirmação na hora, ou cartão de crédito em até 12x, na página segura do Mercado Pago. Este site não recebe nem guarda os dados do seu cartão.</p></details>
 </div></section>
 
 <style>
@@ -257,6 +262,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .qr{display:flex;justify-content:center;padding:16px;background:#fff;border-radius:16px;margin:12px auto;width:fit-content}
 .code{font:700 15px ui-monospace,monospace;word-break:break-all;background:var(--bg);padding:10px 12px;border-radius:10px}
 .err{color:#B42318;font-size:14px;min-height:20px}.demo{font-size:13px;color:var(--soft);margin-top:10px}
+.cart{display:grid;gap:10px;margin:4px 0 8px}.cart .it{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--line);border-radius:14px}.cart .it.on{border-color:var(--sol)}.cart .it div{flex:1;min-width:0}.cart .it b{display:block;font:700 16px/1.3 "DM Sans",sans-serif;font-style:normal;color:var(--ink)}.cart .it b span{color:var(--azul2,#1E3A5F);font-weight:800}.cart .it small{display:block;font:400 13px/1.35 "DM Sans",sans-serif;font-style:normal;color:var(--soft);margin-top:2px}.stp output{color:var(--ink);font-family:"DM Sans",sans-serif}
+.sum{gap:12px}
+.stp{display:flex;align-items:center;gap:8px}.stp button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px "DM Sans",sans-serif;cursor:pointer}.stp button:disabled{opacity:.35;cursor:default}.stp output{min-width:22px;text-align:center;font-weight:800;font-size:18px}
+.termos{font-size:13px;color:var(--soft);background:var(--bg);border-radius:12px;padding:10px 12px;max-height:150px;overflow:auto;margin:4px 0}.termos p{margin:0 0 6px}
+.sup{font-size:14px;margin-top:10px}.sup a{color:inherit;font-weight:700}
 .ticket{border:2px dashed var(--sol);border-radius:18px;padding:18px;text-align:center;margin-top:12px}.ticket b{font:800 18px Montserrat,sans-serif;color:var(--azul2)}
 </style>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box">
@@ -273,7 +283,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 /* Configuração. Com supabaseUrl vazio, o site roda em modo demonstração (nada é cobrado nem salvo). */
 const CONFIG=window.CONFIG;
 const DEMO=!CONFIG.supabaseUrl;
-const TIPOS={participante:{nome:'Participante',preco:CONFIG.precoParticipante},visitante:{nome:'Visitante (acompanhante)',preco:CONFIG.precoVisitante},expositor:{nome:'Stand de expositor',preco:CONFIG.precoStand},apoiador:{nome:'Apoiador',preco:null}};
+const TIPOS={participante:{nome:'Participante',preco:CONFIG.precoParticipante,info:'Aulão, aula surpresa, kit, café e sorteios'},visitante:{nome:'Visitante',preco:CONFIG.precoVisitante,info:'Acompanhante: acesso e café (sem aulas, kit e sorteios)'},expositor:{nome:'Stand de expositor',preco:CONFIG.precoStand},apoiador:{nome:'Apoiador',preco:null}};
 const $=s=>document.querySelector(s);const qr=(el,text,size)=>{try{new QRCode(el,{text,width:size,height:size})}catch(e){el.textContent='QR code indisponível: use o código abaixo.'}};const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v==null?'a definir':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 if(!CONFIG.vendasAbertas){document.querySelectorAll('[data-buy=participante],[data-buy=visitante]').forEach(b=>b.textContent='Avisar quando abrir');document.querySelectorAll('.tk [data-buy=expositor]').forEach(b=>b.textContent='Reservar interesse');document.querySelector('.ing p').textContent='As vendas abrem em breve. Deixe seu contato e avisamos você pelo WhatsApp assim que o link de pagamento estiver no ar.'}
@@ -283,81 +293,99 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a
 
 let st={};const dlg=$('#dlg'),passo=$('#passo');
 const setStep=n=>document.querySelectorAll('.steps i').forEach((i,k)=>i.classList.toggle('on',k<=n));
-const abrir=tipo=>{st={tipo,qtd:1};$('#dlgT').textContent='Seu ingresso';dlg.classList.add('on');document.body.style.overflow='hidden';tipo==='apoiador'?telaApoio():CONFIG.vendasAbertas?telaDados():telaEspera();track(CONFIG.vendasAbertas||tipo==='apoiador'?'checkout_iniciado':'espera_iniciada',{tipo})};
+const abrir=tipo=>{st={tipo,itens:{participante:tipo==='participante'?1:0,visitante:tipo==='visitante'?1:0}};$('#dlgT').textContent='Seus ingressos';dlg.classList.add('on');document.body.style.overflow='hidden';tipo==='apoiador'?telaApoio():CONFIG.vendasAbertas?telaDados():telaEspera();track(CONFIG.vendasAbertas||tipo==='apoiador'?'checkout_iniciado':'espera_iniciada',{tipo})};
 const fechar=()=>{dlg.classList.remove('on');document.body.style.overflow=''};
 document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>abrir(b.dataset.buy)));
 $('#fechar').addEventListener('click',fechar);dlg.addEventListener('click',e=>{if(e.target===dlg)fechar()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))fechar()});
 
+const sup=()=>CONFIG.suporteWhatsApp?`<p class="sup">Algum problema? Fale com a gente no <a href="https://wa.me/${CONFIG.suporteWhatsApp}" target="_blank" rel="noopener" data-ev="suporte_whatsapp">WhatsApp de suporte</a>.</p>`:'';
+const totalItens=()=>st.itens.participante+st.itens.visitante;
+const valorTotal=()=>st.itens.participante*TIPOS.participante.preco+st.itens.visitante*TIPOS.visitante.preco;
+const resumo=()=>['participante','visitante'].filter(k=>st.itens[k]).map(k=>`${st.itens[k]}× ${TIPOS[k].nome}`).join(' + ');
+const TERMOS=`<div class="termos" tabindex="0"><p><b>Termos da compra.</b> Cada ingresso é individual e vale uma entrada no Aulão de Pilates - Edição Verão, em 23/01/2027, na Arena Comercial (Barreiro, BH). O ingresso de participante inclui o aulão, a aula coletiva surpresa, o kit de boas-vindas, o café da manhã e os sorteios. O de visitante inclui acesso ao evento e o café da manhã, sem aulas, kit ou sorteios. Cancelamento com reembolso integral em até 7 dias após a compra, desde que antes do evento. Seus dados (nome, e-mail e WhatsApp) são usados só para emitir o ingresso e enviar avisos do evento.</p>
+<p><b>Autorização de uso de imagem.</b> Autorizo, de forma gratuita e por prazo indeterminado, a captação e o uso da minha imagem e voz, e das pessoas incluídas nesta compra, em fotos e vídeos feitos durante o evento, para divulgação nas redes sociais, site e materiais da Nayara Cortez e dos parceiros do evento, sem fins de venda da imagem em si.</p></div>`;
+
 function telaDados(){
-  setStep(0);const t=TIPOS[st.tipo];const exp=st.tipo==='expositor';
+  setStep(0);const d=st.dados||{};
   passo.innerHTML=`<form class="f" id="fd" novalidate>
-    <div class="sum"><span>${esc(t.nome)}</span><span>${esc(brl(t.preco))}</span></div>
-    ${exp?`<label>Nome da marca<input name="marca" required autocomplete="organization"></label>
-    <label>@ no Instagram<input name="instagram" placeholder="@suamarca"></label>
-    <label>Segmento<input name="segmento" required placeholder="Ex.: moda fitness, alimentação saudável"></label>`:
-    `<label>Quantidade<select name="qtd">${Array.from({length:CONFIG.maxPorCompra},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label>`}
-    <label>${exp?'Nome do responsável':'Nome completo'}<input name="nome" required autocomplete="name"></label>
-    <label>E-mail (o ingresso chega aqui)<input name="email" type="email" required autocomplete="email"></label>
-    <label>WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" placeholder="(31) 90000-0000"></label>
-    <label>CPF ou CNPJ (exigido para emitir o pagamento)<input name="doc" required inputmode="numeric"></label>
-    <label class="chk"><input type="checkbox" name="aceite" required><span>Li e aceito o uso dos meus dados para o ingresso e os avisos do evento, e autorizo o uso da minha imagem nas fotos e vídeos do evento.</span></label>
+    <div class="cart">${['participante','visitante'].map(k=>`<div class="it${st.itens[k]?' on':''}"><div><b>${esc(TIPOS[k].nome)} <span>${esc(brl(TIPOS[k].preco))}</span></b><small>${esc(TIPOS[k].info)}</small></div>
+      <div class="stp"><button type="button" data-q="${k}" data-d="-1" aria-label="Menos ${esc(TIPOS[k].nome)}" ${st.itens[k]?'':'disabled'}>−</button><output aria-live="polite">${st.itens[k]}</output><button type="button" data-q="${k}" data-d="1" aria-label="Mais ${esc(TIPOS[k].nome)}" ${st.itens[k]>=CONFIG.maxPorCompra?'disabled':''}>+</button></div></div>`).join('')}</div>
+    <div class="sum"><span>${totalItens()?esc(resumo()):'Escolha os ingressos'}</span><span>${esc(brl(valorTotal()))}</span></div>
+    <label>Nome completo<input name="nome" required autocomplete="name" value="${esc(d.nome)}"></label>
+    <label>E-mail (os ingressos chegam aqui)<input name="email" type="email" required autocomplete="email" value="${esc(d.email)}"></label>
+    <label>WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" placeholder="(31) 90000-0000" value="${esc(d.whatsapp)}"></label>
+    <label>CPF (exigido pelo Mercado Pago)<input name="doc" required inputmode="numeric" autocomplete="off" value="${esc(d.doc)}"></label>
+    ${TERMOS}
+    <label class="chk"><input type="checkbox" name="aceiteTermos" required ${d.aceiteTermos?'checked':''}><span>Li e aceito os termos da compra e o uso dos meus dados para o ingresso e os avisos do evento.</span></label>
+    <label class="chk"><input type="checkbox" name="aceiteImagem" required ${d.aceiteImagem?'checked':''}><span>Autorizo o uso da minha imagem (e das pessoas desta compra) nas fotos e vídeos do evento, conforme o texto acima.</span></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn b1" type="submit">Continuar para o pagamento</button></form>`;
-  $('#fd').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const d=Object.fromEntries(f);
-    const doc=(d.doc||'').replace(/\D/g,'');
-    if(!d.nome||!/^\S+@\S+\.\S+$/.test(d.email||'')||(d.whatsapp||'').replace(/\D/g,'').length<10||!(doc.length===11||doc.length===14)||!d.aceite||(exp&&(!d.marca||!d.segmento))){$('#err').textContent='Confira os campos: todos são obrigatórios, e o CPF/CNPJ precisa estar completo.';return}
-    st.dados=d;st.qtd=exp?1:+d.qtd;telaPagamento()});
+  const lerForm=()=>Object.fromEntries(new FormData($('#fd')));
+  passo.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{st.dados=lerForm();const k=b.dataset.q;st.itens[k]=Math.min(CONFIG.maxPorCompra,Math.max(0,st.itens[k]+(+b.dataset.d)));telaDados();passo.querySelector(`[data-q=${k}][data-d="${b.dataset.d}"]`)?.focus()}));
+  $('#fd').addEventListener('submit',e=>{e.preventDefault();const d=lerForm();st.dados=d;
+    const cpf=(d.doc||'').replace(/\D/g,'');
+    if(!totalItens()){$('#err').textContent='Escolha pelo menos um ingresso.';return}
+    if((d.nome||'').trim().split(/\s+/).length<2||!/^\S+@\S+\.\S+$/.test(d.email||'')||(d.whatsapp||'').replace(/\D/g,'').length<10||cpf.length!==11){$('#err').textContent='Confira os campos: nome completo, e-mail, WhatsApp e CPF com 11 números.';return}
+    if(!d.aceiteTermos||!d.aceiteImagem){$('#err').textContent='Para continuar, marque o aceite dos termos e a autorização de uso de imagem.';return}
+    telaPagamento()});
 }
 
 function telaPagamento(){
-  setStep(1);const t=TIPOS[st.tipo];const total=t.preco==null?null:t.preco*st.qtd;st.metodo=st.metodo||'pix';
-  passo.innerHTML=`<div class="sum"><span>${st.qtd}× ${esc(t.nome)}</span><span>${esc(brl(total))}</span></div>
+  setStep(1);st.metodo=st.metodo||'pix';
+  passo.innerHTML=`<div class="sum"><span>${esc(resumo())}</span><span>${esc(brl(valorTotal()))}</span></div>
     <div class="pay" role="group" aria-label="Forma de pagamento"><button type="button" data-m="pix" aria-pressed="${st.metodo==='pix'}">Pix</button><button type="button" data-m="cartao" aria-pressed="${st.metodo==='cartao'}">Cartão de crédito</button></div>
-    <div id="pm"></div>`;
+    <div id="pm"></div><p style="margin-top:10px"><button class="btn b2" type="button" id="voltar" style="min-height:40px">Voltar e alterar</button></p>`;
   passo.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{st.metodo=b.dataset.m;telaPagamento()}));
+  $('#voltar').addEventListener('click',telaDados);
   const pm=$('#pm');
   pm.innerHTML=st.metodo==='pix'
-    ?`<p style="margin:16px 0">Ao gerar o Pix, você recebe o QR code e o código copia e cola. A confirmação é automática.</p><button class="btn b1" type="button" id="gerar">Gerar Pix</button>`
-    :`<p style="margin:16px 0">O pagamento com cartão é feito na página segura do Asaas. Este site não recebe nem guarda dados do cartão.</p><button class="btn b1" type="button" id="gerar">Pagar com cartão</button>`;
+    ?`<p style="margin:16px 0">Ao gerar o Pix, você recebe o QR code e o código copia e cola. A confirmação é automática e os ingressos aparecem aqui e chegam no seu e-mail.</p><button class="btn b1" type="button" id="gerar">Gerar Pix</button>`
+    :`<p style="margin:16px 0">O pagamento com cartão é feito na página segura do Mercado Pago, em até 12x. Este site não recebe nem guarda dados do cartão. Depois do pagamento, você volta para cá e recebe os ingressos no e-mail.</p><button class="btn b1" type="button" id="gerar">Pagar com cartão</button>`;
   pm.insertAdjacentHTML('beforeend','<p class="err" id="err" role="alert"></p>');
   $('#gerar').addEventListener('click',()=>DEMO?mostrarPix(PIX_DEMO,null):criarPedido());
 }
-const PIX_DEMO={copiaCola:'00020126580014BR.GOV.BCB.PIX0136DEMONSTRACAO-AULAO-PILATES5204000053039865802BR5925AULAO PILATES VERSAO VERAO6014BELO HORIZONTE6304ABCD'};
-const api=(fn,opt={})=>fetch(`${CONFIG.supabaseUrl}/functions/v1/${fn}`,{...opt,headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`,...(opt.headers||{})}}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||'Falha na conexão');return j});
+const PIX_DEMO={copiaCola:'00020126580014BR.GOV.BCB.PIX0136DEMONSTRACAO-AULAO-PILATES5204000053039865802BR5925AULAO PILATES EDICAO VERAO6014BELO HORIZONTE6304ABCD'};
+const api=(fn,opt={})=>fetch(`${CONFIG.supabaseUrl}/functions/v1/${fn}`,{...opt,headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`,...(opt.headers||{})}}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||'Falha na conexão. Tente de novo.');return j});
 async function criarPedido(){
   const b=$('#gerar');b.disabled=true;b.textContent='Gerando…';
   try{
-    const r=await api('criar-pedido',{method:'POST',body:JSON.stringify({...st.dados,tipo:st.tipo,qtd:st.qtd,metodo:st.metodo,aceite:true})});
+    const d=st.dados;
+    const r=await api('criar-pedido',{method:'POST',body:JSON.stringify({nome:d.nome,email:d.email,whatsapp:d.whatsapp,doc:d.doc,itens:st.itens,metodo:st.metodo,aceiteTermos:!!d.aceiteTermos,aceiteImagem:!!d.aceiteImagem})});
     st.pedido=r.pedido;st.token=r.token;
-    if(r.cartaoUrl){track('pagamento_cartao',{tipo:st.tipo});location.href=r.cartaoUrl;return}
-    mostrarPix(r.pix,r);
-  }catch(e){$('#err').textContent=e.message;b.disabled=false;b.textContent='Tentar de novo'}
+    try{sessionStorage.setItem('aulao_pedido',JSON.stringify({p:r.pedido,t:r.token}))}catch(_){}
+    if(r.cartaoUrl){track('pagamento_cartao',{qtd:totalItens()});location.href=r.cartaoUrl;return}
+    track('pix_gerado',{qtd:totalItens()});mostrarPix(r.pix,r);
+  }catch(e){$('#err').innerHTML=esc(e.message)+sup();b.disabled=false;b.textContent='Tentar de novo'}
 }
 function mostrarPix(pix,r){
-  const pm=$('#pm');
-  pm.innerHTML=`<p style="margin:16px 0 0">Abra o app do seu banco e leia o QR code, ou use o Pix copia e cola.</p><div class="qr" id="qrPix"></div>
+  const pm=$('#pm');$('#voltar')?.remove();
+  pm.innerHTML=`<p style="margin:16px 0 0">Abra o app do seu banco e leia o QR code, ou use o Pix copia e cola. O código vale por 30 minutos.</p><div class="qr" id="qrPix"></div>
     <div class="code">${esc(pix.copiaCola)}</div><div class="cta" style="margin-top:12px"><button class="btn b2" type="button" id="copiar">Copiar código Pix</button></div>
-    <p class="demo" id="aguarde">Aguardando o pagamento. Esta tela atualiza sozinha.</p>`;
+    <p class="demo" id="aguarde" aria-live="polite">Aguardando o pagamento. Esta tela atualiza sozinha.</p>${sup()}`;
   if(pix.imagem){const im=new Image();im.src=pix.imagem;im.alt='QR code do Pix';im.width=200;im.height=200;$('#qrPix').append(im)}else qr($('#qrPix'),pix.copiaCola,180);
   $('#copiar').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(pix.copiaCola);e.target.textContent='Código copiado'}catch(_){e.target.textContent='Selecione e copie o código acima'}});
   if(DEMO){pm.insertAdjacentHTML('beforeend',`<p class="demo">Modo demonstração: nenhum valor é cobrado. <button class="btn b2" type="button" id="simular" style="min-height:40px;margin-top:8px">Simular pagamento aprovado</button></p>`);$('#simular').addEventListener('click',()=>telaIngresso(null));return}
-  clearInterval(st.timer);st.timer=setInterval(async()=>{
+  clearInterval(st.timer);let n=0;st.timer=setInterval(async()=>{
     if(!dlg.classList.contains('on')){clearInterval(st.timer);return}
-    try{const s=await api(`status-pedido?pedido=${encodeURIComponent(st.pedido)}&t=${encodeURIComponent(st.token)}`);if(s.status==='pago'&&s.codigos.length){clearInterval(st.timer);telaIngresso(s.codigos)}}catch(_){}
+    n++;if(n>450){clearInterval(st.timer);$('#aguarde').textContent='O Pix expirou. Feche e gere um novo, se ainda não pagou.';return}
+    try{const s=await api(`status-pedido?pedido=${encodeURIComponent(st.pedido)}&t=${encodeURIComponent(st.token)}${n%4===0?'&conferir=1':''}`);if(s.status==='pago'&&s.codigos.length){clearInterval(st.timer);telaIngresso(s.ingressos)}}catch(_){}
   },4000);
 }
 
 function telaIngresso(reais){
-  setStep(2);const t=TIPOS[st.tipo];const nome=st.dados.marca||st.dados.nome;
+  setStep(2);const nome=st.dados.nome;
   const cod=()=>'AP-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
-  const codigos=reais||Array.from({length:st.qtd},cod);track('compra_confirmada',{tipo:st.tipo,qtd:st.qtd});
-  passo.innerHTML=`<p>Pagamento confirmado. ${st.qtd>1?'Seus ingressos foram enviados':'Seu ingresso foi enviado'} para <b>${esc(st.dados.email)}</b>.</p>
-    ${codigos.map((c,i)=>`<div class="ticket"><b>AULÃO DE PILATES · EDIÇÃO VERÃO</b><div>${esc(t.nome)} ${st.qtd>1?`· ${i+1} de ${st.qtd}`:''} · ${esc(nome)}</div><div class="qr" id="qt${i}"></div><div class="code" style="display:inline-block">${c}</div><div style="font-size:14px;color:var(--soft);margin-top:8px">Sáb 23/01/2027 · chegada a partir das 7h30</div></div>`).join('')}
-    <div class="cta" style="margin-top:16px"><button class="btn b1" type="button" id="ok">Concluir</button></div>`;
-  codigos.forEach((c,i)=>qr($('#qt'+i),c,150));
+  const lista=reais||['participante','visitante'].flatMap(k=>Array.from({length:st.itens[k]},()=>({codigo:cod(),tipo:k})));
+  track('compra_confirmada',{qtd:lista.length});
+  passo.innerHTML=`<p>Pagamento confirmado! ${lista.length>1?'Seus ingressos também foram enviados':'Seu ingresso também foi enviado'} para <b>${esc(st.dados.email)}</b>. Confira a caixa de spam e promoções.</p>
+    ${lista.map((g,i)=>`<div class="ticket"><b>AULÃO DE PILATES · EDIÇÃO VERÃO</b><div>${esc(TIPOS[g.tipo]?.nome||g.tipo)} · ${i+1} de ${lista.length} · ${esc(nome)}</div><div class="qr" id="qt${i}"></div><div class="code" style="display:inline-block">${esc(g.codigo)}</div><div style="font-size:14px;color:var(--soft);margin-top:8px">Sáb 23/01/2027 · chegada a partir das 7h30</div></div>`).join('')}
+    ${st.token?`<p style="margin-top:12px"><a href="ingresso.html?pedido=${encodeURIComponent(st.pedido)}&t=${encodeURIComponent(st.token)}">Abrir a página dos ingressos</a> (salve nos favoritos)</p>`:''}
+    ${sup()}<div class="cta" style="margin-top:16px"><button class="btn b1" type="button" id="ok">Concluir</button></div>`;
+  lista.forEach((g,i)=>qr($('#qt'+i),g.codigo,150));
   $('#ok').addEventListener('click',fechar);
 }
+if(new URLSearchParams(location.search).get('pagamento')==='falhou'){setTimeout(()=>{const a=document.querySelector('#ingressos');a&&a.insertAdjacentHTML('afterbegin',`<div class="wrap"><p class="err" role="alert" style="padding:12px 0">O pagamento com cartão não foi concluído. Você pode tentar de novo ou pagar com Pix.</p></div>`)},0)}
 
 function telaEspera(){
   setStep(0);const exp=st.tipo==='expositor';$('#dlgT').textContent=exp?'Reservar stand':'Avise-me quando abrir';

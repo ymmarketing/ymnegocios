@@ -1,12 +1,15 @@
-# O Asaas não envia token do Supabase, então o webhook não exige JWT
-# (ele é protegido pelo ASAAS_WEBHOOK_TOKEN). As outras funções recebem a chave anon do site.
-[functions.webhook-asaas]
+# O Mercado Pago não envia token do Supabase, então o webhook não exige JWT
+# (ele é protegido pela assinatura x-signature + MP_WEBHOOK_SECRET e relê o pagamento na API).
+[functions.webhook-mercadopago]
 verify_jwt = false
 
 [functions.criar-pedido]
 verify_jwt = true
 
 [functions.status-pedido]
+verify_jwt = true
+
+[functions.reenviar-ingresso]
 verify_jwt = true
 
 [functions.validar-ingresso]

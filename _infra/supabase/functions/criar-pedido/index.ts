@@ -1,79 +1,114 @@
-// Cria o pedido, a cobrança no Asaas e devolve o Pix (QR + copia e cola) ou o link do cartão.
-import { asaas, cors, db, json, soDigitos } from "../_shared/comum.ts";
+// Cria o pedido (carrinho com participantes e/ou visitantes) e a cobrança no Mercado Pago.
+// Pix: devolve o QR code e o copia e cola. Cartão: devolve o link da página segura do Mercado Pago.
+// O CPF vai só para o Mercado Pago (anti-fraude); não é guardado no banco.
+import { cors, db, json, mp, soDigitos, SUPORTE } from "../_shared/comum.ts";
+
+const TIPOS = ["participante", "visitante"] as const;
+const MAX_POR_TIPO = 5;
+const VERSAO_TERMOS = "2026-12-10";
 
 Deno.serve(async (req) => {
   let pedidoCriado: string | null = null;
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ erro: "Método não permitido" }, 405);
+  const ajuda = SUPORTE ? ` Se continuar, chame no WhatsApp (${SUPORTE.replace(/^55/, "")}).` : "";
 
   try {
     const d = await req.json();
-    const tipo = ["expositor", "visitante"].includes(d.tipo) ? d.tipo : "participante";
     const metodo = d.metodo === "cartao" ? "cartao" : "pix";
-    const qtd = tipo === "expositor" ? 1 : Math.min(Math.max(parseInt(d.qtd) || 1, 1), 4);
-    const doc = soDigitos(d.doc);
+    const cpf = soDigitos(d.doc);
     const fone = soDigitos(d.whatsapp);
+    const nome = String(d.nome ?? "").trim().slice(0, 120);
+    const email = String(d.email ?? "").trim().toLowerCase().slice(0, 160);
 
-    // Validação básica
-    if (!d.nome || !/^\S+@\S+\.\S+$/.test(d.email ?? "") || fone.length < 10 || ![11, 14].includes(doc.length) || d.aceite !== true)
-      return json({ erro: "Confira os dados do cadastro." }, 400);
-    if (tipo === "expositor" && (!d.marca || !d.segmento)) return json({ erro: "Informe a marca e o segmento." }, 400);
+    // Carrinho: { participante: n, visitante: n }
+    const qtd: Record<string, number> = {};
+    for (const t of TIPOS) qtd[t] = Math.min(Math.max(parseInt(d.itens?.[t]) || 0, 0), MAX_POR_TIPO);
+    const total = qtd.participante + qtd.visitante;
+
+    if (!total) return json({ erro: "Escolha pelo menos um ingresso." }, 400);
+    if (nome.split(/\s+/).length < 2 || !/^\S+@\S+\.\S+$/.test(email) || fone.length < 10 || cpf.length !== 11)
+      return json({ erro: "Confira os dados: nome completo, e-mail, WhatsApp e CPF." }, 400);
+    if (d.aceiteTermos !== true || d.aceiteImagem !== true)
+      return json({ erro: "Para concluir, é preciso aceitar os termos e a autorização de uso de imagem." }, 400);
 
     const sb = db();
-    // Lote ativo do tipo, dentro do período de vendas
     const agora = new Date().toISOString();
-    const { data: lotes } = await sb.from("lotes").select("*").eq("tipo", tipo).eq("ativo", true)
-      .or(`inicio_vendas.is.null,inicio_vendas.lte.${agora}`).or(`fim_vendas.is.null,fim_vendas.gte.${agora}`)
-      .order("preco_centavos");
-    const lote = lotes?.[0];
-    if (!lote) return json({ erro: "Vendas fechadas no momento." }, 409);
+    const itens: { lote: any; tipo: string; quantidade: number }[] = [];
+    for (const t of TIPOS) {
+      if (!qtd[t]) continue;
+      const { data: lotes } = await sb.from("lotes").select("*").eq("tipo", t).eq("ativo", true)
+        .or(`inicio_vendas.is.null,inicio_vendas.lte.${agora}`).or(`fim_vendas.is.null,fim_vendas.gte.${agora}`)
+        .order("preco_centavos");
+      const lote = lotes?.[0];
+      if (!lote) return json({ erro: `Vendas de ${t} fechadas no momento.` }, 409);
+      const { data: vagas } = await sb.rpc("vagas_restantes", { p_lote: lote.id });
+      if ((vagas ?? 0) < qtd[t]) return json({ erro: `Não há ingressos de ${t} suficientes. Restam ${Math.max(vagas ?? 0, 0)}.` }, 409);
+      itens.push({ lote, tipo: t, quantidade: qtd[t] });
+    }
+    const valor = itens.reduce((s, i) => s + i.lote.preco_centavos * i.quantidade, 0);
 
-    const { data: vagas } = await sb.rpc("vagas_restantes", { p_lote: lote.id });
-    if ((vagas ?? 0) < qtd) return json({ erro: "Não há vagas suficientes neste lote." }, 409);
-
-    const valor = lote.preco_centavos * qtd;
     const { data: ped, error } = await sb.from("pedidos").insert({
-      lote_id: lote.id, tipo, quantidade: qtd, valor_centavos: valor, metodo,
-      nome: String(d.nome).slice(0, 120), email: String(d.email).slice(0, 160), whatsapp: fone,
-      marca: d.marca?.slice(0, 120) ?? null, instagram: d.instagram?.slice(0, 60) ?? null, segmento: d.segmento?.slice(0, 80) ?? null,
-      aceite_dados_imagem: true,
+      lote_id: null, tipo: "carrinho", quantidade: total, valor_centavos: valor, metodo,
+      nome, email, whatsapp: fone,
+      aceite_dados_imagem: true, aceite_termos: true, aceite_imagem: true, versao_termos: VERSAO_TERMOS,
     }).select().single();
     if (error) throw error;
     pedidoCriado = ped.id;
+    const { error: e2 } = await sb.from("pedido_itens").insert(itens.map((i) => ({
+      pedido_id: ped.id, lote_id: i.lote.id, tipo: i.tipo, quantidade: i.quantidade, preco_centavos: i.lote.preco_centavos,
+    })));
+    if (e2) throw e2;
 
-    // Cliente e cobrança no Asaas (o CPF/CNPJ só vai para o Asaas)
-    const cliente = await asaas("/customers", {
-      method: "POST",
-      body: JSON.stringify({ name: d.marca || d.nome, cpfCnpj: doc, email: d.email, mobilePhone: fone, notificationDisabled: true }),
-    });
-    const venc = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 10);
     const site = Deno.env.get("SITE_URL") ?? "";
-    const cobranca = await asaas("/payments", {
-      method: "POST",
-      body: JSON.stringify({
-        customer: cliente.id,
-        billingType: metodo === "pix" ? "PIX" : "CREDIT_CARD",
-        value: valor / 100,
-        dueDate: venc,
-        description: `Aulão de Pilates - Edição Verão · ${qtd}x ${lote.nome}`,
-        externalReference: ped.id,
-        ...(metodo === "cartao" && site
-          ? { callback: { successUrl: `${site}/ingresso.html?pedido=${ped.id}&t=${ped.token_acesso}`, autoRedirect: true } }
-          : {}),
-      }),
-    });
-    await sb.from("pedidos").update({ asaas_customer_id: cliente.id, asaas_payment_id: cobranca.id }).eq("id", ped.id);
-
+    const aviso = `${Deno.env.get("SUPABASE_URL")}/functions/v1/webhook-mercadopago`;
+    const descricao = itens.map((i) => `${i.quantidade}x ${i.tipo}`).join(" + ");
+    const [primeiro, ...resto] = nome.split(/\s+/);
     const base = { pedido: ped.id, token: ped.token_acesso, valor: valor / 100 };
+
     if (metodo === "pix") {
-      const qr = await asaas(`/payments/${cobranca.id}/pixQrCode`);
-      return json({ ...base, pix: { imagem: `data:image/png;base64,${qr.encodedImage}`, copiaCola: qr.payload, expira: qr.expirationDate } });
+      const expira = new Date(Date.now() + 30 * 60 * 1000).toISOString().replace("Z", "-00:00");
+      const pag = await mp("POST", "/v1/payments", {
+        transaction_amount: valor / 100,
+        description: `Aulão de Pilates - Edição Verão · ${descricao}`,
+        payment_method_id: "pix",
+        external_reference: ped.id,
+        notification_url: aviso,
+        date_of_expiration: expira,
+        payer: { email, first_name: primeiro, last_name: resto.join(" "), identification: { type: "CPF", number: cpf } },
+      }, `pix-${ped.id}`);
+      const td = pag?.point_of_interaction?.transaction_data ?? {};
+      await sb.from("pedidos").update({ mp_payment_id: String(pag.id), mp_status: pag.status }).eq("id", ped.id);
+      return json({ ...base, pix: { imagem: td.qr_code_base64 ? `data:image/png;base64,${td.qr_code_base64}` : null, copiaCola: td.qr_code, expira } });
     }
-    return json({ ...base, cartaoUrl: cobranca.invoiceUrl });
+
+    const pref = await mp("POST", "/checkout/preferences", {
+      items: itens.map((i) => ({
+        id: i.tipo, title: `Aulão de Pilates - ${i.tipo === "participante" ? "Participante" : "Visitante"}`,
+        quantity: i.quantidade, unit_price: i.lote.preco_centavos / 100, currency_id: "BRL",
+      })),
+      payer: { email, name: primeiro, surname: resto.join(" "), identification: { type: "CPF", number: cpf } },
+      external_reference: ped.id,
+      notification_url: aviso,
+      statement_descriptor: "AULAOPILATES",
+      payment_methods: {
+        excluded_payment_types: [{ id: "ticket" }, { id: "atm" }, { id: "bank_transfer" }, { id: "debit_card" }, { id: "prepaid_card" }],
+        installments: 12,
+      },
+      back_urls: site ? {
+        success: `${site}/ingresso.html?pedido=${ped.id}&t=${ped.token_acesso}`,
+        pending: `${site}/ingresso.html?pedido=${ped.id}&t=${ped.token_acesso}`,
+        failure: `${site}/?pagamento=falhou#ingressos`,
+      } : undefined,
+      auto_return: site ? "approved" : undefined,
+      expires: true,
+      expiration_date_to: new Date(Date.now() + 60 * 60 * 1000).toISOString().replace("Z", "-00:00"),
+    });
+    await sb.from("pedidos").update({ mp_preference_id: pref.id }).eq("id", ped.id);
+    return json({ ...base, cartaoUrl: pref.init_point });
   } catch (e) {
     console.error(e);
-    // Libera a vaga se a cobrança não chegou a ser criada
-    if (pedidoCriado) await db().from("pedidos").update({ status: "cancelado" }).eq("id", pedidoCriado).is("asaas_payment_id", null);
-    return json({ erro: "Não foi possível gerar o pagamento agora. Tente de novo em instantes." }, 500);
+    if (pedidoCriado) await db().from("pedidos").update({ status: "cancelado" }).eq("id", pedidoCriado).is("mp_payment_id", null).is("mp_preference_id", null);
+    return json({ erro: "Não foi possível gerar o pagamento agora. Tente de novo em instantes." + ajuda }, 500);
   }
 });
