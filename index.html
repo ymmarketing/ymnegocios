@@ -92,7 +92,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <div class="wrap facts">
     <div><b>23/01 · sábado</b><small>Chegada a partir das 7h30</small></div>
     <div><b>Arena Comercial</b><small>R. Américo Magalhães, 375 · Barreiro</small></div>
-    <div><b>100 vagas</b><small>Ingresso com QR code no seu e-mail</small></div>
+    <div><b>Ingresso digital</b><small>QR code no seu e-mail</small></div>
   </div>
 </section>
 
@@ -192,11 +192,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <h2>Escolha <em>seu ingresso</em></h2>
   <p style="color:#E3F1E7;margin-top:12px;max-width:40em">Pagamento por Pix ou cartão, direto na conta da organização. O ingresso chega no seu e-mail com um QR code para a entrada.</p>
   <div class="cards">
-    <article class="tk main"><span class="tag">Lote 1</span><h3>Participante</h3><div class="pr" id="prPart">R$ 50 <small>100 vagas</small></div>
-      <ul><li>Aulão de pilates e aula coletiva surpresa</li><li>Kit de boas-vindas</li><li>Café da manhã</li><li>Participação nos sorteios</li><li>Pulseira verde de participante</li></ul>
+    <article class="tk main"><span class="tag">Lote 1</span><h3>Participante</h3><div class="pr" id="prPart">R$ 50 <small>por pessoa</small></div>
+      <ul><li>Aulão de pilates e aula coletiva surpresa</li><li>Kit de boas-vindas</li><li>Café da manhã</li><li>Participação nos sorteios</li><li>Pulseira de participante</li></ul>
       <button class="btn b1" type="button" data-buy="participante" data-ev="escolha_participante">Comprar ingresso</button></article>
     <article class="tk"><span class="tag">Acompanhante</span><h3>Visitante</h3><div class="pr">R$ 15 <small>acesso ao evento</small></div>
-      <ul><li>Acesso ao evento e aos stands</li><li>Café da manhã no horário do café (10h15)</li><li>Para quem vem acompanhar um participante do aulão</li><li>Não inclui kit de boas-vindas, participação nas aulas nem sorteios</li><li>Pulseira amarela de visitante</li></ul>
+      <ul><li>Acesso ao evento e aos stands</li><li>Café da manhã no horário do café (10h15)</li><li>Para quem vem acompanhar um participante do aulão</li><li>Não inclui kit de boas-vindas, participação nas aulas nem sorteios</li><li>Pulseira de visitante</li></ul>
       <button class="btn b1" type="button" data-buy="visitante" data-ev="escolha_visitante">Comprar acesso</button></article>
   </div>
 </div></section>
@@ -224,7 +224,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <details><summary>Nunca fiz pilates. Posso participar?</summary><p>Pode. Você não precisa ser pilateiro para participar. O aulão é conduzido de forma a atingir todos os públicos, com progressões e ajustes conforme a necessidade.</p></details>
   <details><summary>O que acontece se chover?</summary><p>O plano para chuva será avisado por e-mail e WhatsApp a quem tiver ingresso.</p></details>
   <details><summary>Posso cancelar a compra?</summary><p>Sim, em até 7 dias após a compra, com reembolso integral, como prevê o Código de Defesa do Consumidor.</p></details>
-  <details><summary>Como funciona a entrada?</summary><p>Mostre o QR code do ingresso no celular ou impresso. Cada QR code vale uma entrada. Na recepção, participantes recebem pulseira verde e visitantes, pulseira amarela.</p></details>
+  <details><summary>Como funciona a entrada?</summary><p>Mostre o QR code do ingresso no celular ou impresso. Cada QR code vale uma entrada. Na recepção, participantes e visitantes recebem uma pulseira de identificação.</p></details>
   <details><summary>Qual a diferença entre participante e visitante?</summary><p>O participante faz o aulão e a aula coletiva, recebe o kit de boas-vindas, toma o café da manhã e concorre aos sorteios. O visitante acompanha o evento, visita os stands e toma o café da manhã no horário do café, sem kit, aulas ou sorteios.</p></details>
 </div></section>
 
@@ -353,7 +353,7 @@ function telaIngresso(reais){
 
 function telaEspera(){
   setStep(0);const exp=st.tipo==='expositor';$('#dlgT').textContent=exp?'Reservar stand':'Avise-me quando abrir';
-  passo.innerHTML=`<form class="f" id="fe" novalidate><p style="margin:0 0 6px">${exp?'As vendas dos stands (R$ 150) abrem em breve. Registre o interesse da sua marca e a Nayara envia o link de pagamento assim que abrir.':st.tipo==='visitante'?'O acesso de visitante (R$ 15) abre em breve. Deixe seu contato e avisamos pelo WhatsApp quando o link de pagamento estiver no ar.':'As vendas abrem em breve (R$ 50, 100 vagas). Deixe seu contato e avisamos pelo WhatsApp quando o link de pagamento estiver no ar.'}</p>
+  passo.innerHTML=`<form class="f" id="fe" novalidate><p style="margin:0 0 6px">${exp?'As vendas dos stands (R$ 150) abrem em breve. Registre o interesse da sua marca e a Nayara envia o link de pagamento assim que abrir.':st.tipo==='visitante'?'O acesso de visitante (R$ 15) abre em breve. Deixe seu contato e avisamos pelo WhatsApp quando o link de pagamento estiver no ar.':'As vendas abrem em breve (R$ 50). Deixe seu contato e avisamos pelo WhatsApp quando o link de pagamento estiver no ar.'}</p>
     ${exp?`<label>Nome da marca<input name="marca" required autocomplete="organization"></label><label>@ no Instagram<input name="instagram"></label><label>Segmento<input name="segmento" required></label>`:''}
     <label>${exp?'Nome do responsável':'Seu nome'}<input name="nome" required autocomplete="name"></label>
     <label>WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" placeholder="(31) 90000-0000"></label>
