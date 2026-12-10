@@ -12,8 +12,9 @@ verify_jwt = true
 [functions.reenviar-ingresso]
 verify_jwt = true
 
-[functions.validar-ingresso]
-verify_jwt = true
 
 [functions.registrar-interesse]
+verify_jwt = true
+
+[functions.equipe]
 verify_jwt = true

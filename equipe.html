@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E3A5F">
+<title>Equipe · Aulão de Pilates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@1,500&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1E3A5F;--sol:#F2925A;--creme:#FBF4EA;--linha:#E8DCCB;--tinta:#1B2433;--suave:#4B5563;--ok:#1D6B3A;--okbg:#E3F4E8;--alerta:#B8501E;--erro:#B42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.45 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+header{background:var(--azul);color:#fff;padding:12px 16px calc(12px);position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:980px;margin:auto}
+.marca{font:800 15px Montserrat,sans-serif;letter-spacing:.4px}.marca small{font:400 11px "DM Sans";text-transform:lowercase}.marca i{font:italic 500 14px Lora,serif;color:#FFC98F;margin-left:4px}
+.quem{font-size:13px;color:#DCE7F2;text-align:right}.quem b{color:#fff}
+.sair{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+nav{display:flex;gap:6px;max-width:980px;margin:10px auto 0;overflow-x:auto}
+nav button{flex:1;min-width:90px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;cursor:pointer}
+nav button[aria-selected=true]{background:var(--sol);color:var(--tinta)}
+main{max-width:980px;margin:auto;padding:16px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font:800 20px Montserrat,sans-serif;color:var(--azul);margin:0 0 10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+input,select{min-height:46px;border:1.5px solid var(--linha);border-radius:12px;padding:0 12px;background:#fff;color:var(--tinta)}
+input:focus,select:focus,button:focus-visible{outline:3px solid #F2925A66;outline-offset:1px}
+.btn{min-height:48px;border-radius:99px;border:0;padding:0 20px;font-weight:700;cursor:pointer;background:var(--sol);color:var(--tinta)}
+.btn.b2{background:transparent;border:2px solid var(--azul);color:var(--azul)}
+.btn.peq{min-height:40px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.linha>*{flex:1 1 160px}
+.msg{font-size:14px;color:var(--suave);min-height:20px}.erro{color:var(--erro)}
+#scan{width:100%;max-width:420px;margin:0 auto 10px;border-radius:16px;overflow:hidden;background:#0E1A2B}#scan:empty{display:none}
+.res{border-radius:18px;padding:18px;text-align:center;margin-top:12px;display:none}
+.res.on{display:block}.res b{display:block;font:800 22px Montserrat,sans-serif}.res .d{font-size:16px;margin-top:4px}
+.res.ok{background:var(--okbg);color:#14522C}.res.usado{background:#FFF1E6;color:#8A3A12}.res.invalido{background:#FDE8E8;color:#8F1D16}
+.pulseira{display:inline-block;margin-top:8px;font-weight:700;padding:4px 12px;border-radius:99px;background:#fff}
+.faixa{display:none;background:#FFF1E6;color:#8A3A12;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.faixa.on{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.num{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:10px 12px}.num b{display:block;font:800 22px Montserrat,sans-serif;color:var(--azul)}.num span{font-size:13px;color:var(--suave)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{min-height:38px;border-radius:99px;border:1.5px solid var(--linha);background:#fff;padding:0 12px;font-size:14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.lista{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:10px 12px}
+.item .n{font-weight:700}.item .btn{white-space:nowrap}.item .s{font-size:13px;color:var(--suave)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-right:4px;vertical-align:1px}
+.tag.p{background:var(--azul);color:#fff}.tag.v{background:#FBE3D2;color:#8A3A12}.tag.e{background:var(--okbg);color:#14522C}
+.mono{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:1px}
+.premio{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--linha);padding:12px 0}
+.premio:first-of-type{border-top:0}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:14px}.chk input{min-height:auto;width:20px;height:20px;accent-color:#F2925A}
+.ganhador{position:fixed;inset:0;background:rgba(14,26,43,.82);display:none;place-items:center;z-index:20;padding:16px}
+.ganhador.on{display:grid}
+.gbox{background:var(--creme);border-radius:24px;padding:28px 22px;max-width:520px;width:100%;text-align:center}
+.gbox .pr{font-weight:700;color:var(--alerta);text-transform:uppercase;letter-spacing:1px;font-size:13px}
+.gbox .nome{font:800 34px/1.15 Montserrat,sans-serif;color:var(--azul);margin:10px 0 6px;min-height:40px}
+.gbox .cod{font:700 20px ui-monospace,monospace;letter-spacing:3px}
+.login{max-width:420px;margin:40px auto}
+.demo{background:#FFF1E6;color:#8A3A12;text-align:center;font-size:13px;padding:6px}
+.oculto{display:none!important}
+@media print{header,nav,.naoimprime,.faixa{display:none!important}body{background:#fff}.item{break-inside:avoid;border-color:#ccc}}
+</style>
+</head>
+<body>
+<div id="demoAviso" class="demo oculto">Modo treino: dados fictícios, nada é salvo de verdade.</div>
+<header>
+  <div class="hrow">
+    <div class="marca">AULÃO <small>de</small> PILATES<i>equipe</i></div>
+    <div id="quem" class="quem oculto"><b id="qNome"></b><br><span id="qPapel"></span></div>
+    <button id="btnSair" class="sair oculto" type="button">Sair</button>
+  </div>
+  <nav id="abas" class="oculto" role="tablist" aria-label="Seções">
+    <button type="button" role="tab" data-aba="entrada" aria-selected="true">Entrada</button>
+    <button type="button" role="tab" data-aba="inscritos" aria-selected="false">Inscritos</button>
+    <button type="button" role="tab" data-aba="sorteios" aria-selected="false" class="soadmin">Sorteios</button>
+    <button type="button" role="tab" data-aba="equipe" aria-selected="false" class="soadmin">Equipe</button>
+  </nav>
+</header>
+
+<main>
+  <div id="faixa" class="faixa" role="status"><span id="faixaTxt"></span><button id="btnSync" class="btn peq b2" type="button">Sincronizar agora</button></div>
+
+  <!-- LOGIN -->
+  <section id="vLogin" class="login card oculto">
+    <h2>Área da equipe</h2>
+    <p class="msg" style="margin-top:0">Entre com o e-mail cadastrado. Enviamos um código de 6 números, sem senha.</p>
+    <form id="fEmail" class="lista" novalidate>
+      <label>E-mail<input id="lEmail" type="email" autocomplete="email" required></label>
+      <button class="btn" type="submit">Enviar código</button>
+    </form>
+    <form id="fCodigo" class="lista oculto" novalidate style="margin-top:12px">
+      <label>Código recebido por e-mail<input id="lCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+      <button class="btn" type="submit">Entrar</button>
+      <button class="btn b2" type="button" id="lVoltar">Usar outro e-mail</button>
+    </form>
+    <p id="lMsg" class="msg" role="alert"></p>
+  </section>
+
+  <!-- ENTRADA -->
+  <section id="vEntrada" class="aba oculto">
+    <div class="card">
+      <h2>Validar ingresso</h2>
+      <div id="scan"></div>
+      <div class="linha naoimprime" style="margin-top:10px">
+        <button id="btnCam" class="btn b2" type="button">Ligar câmera</button>
+      </div>
+      <form id="fManual" class="linha" style="margin-top:12px" novalidate>
+        <label>Ou digite o código<input id="mCod" placeholder="AP-XXXXXX" autocapitalize="characters" autocomplete="off" maxlength="9"></label>
+        <button class="btn" type="submit" style="flex:0 0 auto">Validar</button>
+      </form>
+      <div id="res" class="res" role="status" aria-live="assertive"></div>
+    </div>
+    <div class="card"><h2 style="font-size:16px">Como atender</h2>
+      <ol class="msg" style="margin:0;padding-left:20px">
+        <li>Leia o QR code do celular ou do papel. Se não ler, digite o código escrito embaixo.</li>
+        <li><b>Verde:</b> entrega a pulseira do tipo mostrado (participante ou visitante).</li>
+        <li><b>Laranja (já usado):</b> não libere; chame a responsável.</li>
+        <li>Pessoa sem ingresso no celular? Procure o nome na aba Inscritos e toque em Dar entrada.</li>
+      </ol></div>
+  </section>
+
+  <!-- INSCRITOS -->
+  <section id="vInscritos" class="aba oculto">
+    <div class="nums" id="nums"></div>
+    <div class="card">
+      <div class="linha">
+        <label>Buscar por nome, código ou 4 últimos números do WhatsApp<input id="busca" type="search" autocomplete="off"></label>
+      </div>
+      <div class="chips" role="group" aria-label="Filtro">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="faltam" aria-pressed="false">Faltam chegar</button>
+        <button type="button" data-f="entraram" aria-pressed="false">Já entraram</button>
+        <button type="button" data-f="participante" aria-pressed="false">Participantes</button>
+        <button type="button" data-f="visitante" aria-pressed="false">Visitantes</button>
+      </div>
+      <div class="linha naoimprime">
+        <button id="btnAtual" class="btn b2 peq" type="button">Atualizar</button>
+        <button id="btnCsv" class="btn b2 peq" type="button">Baixar planilha</button>
+        <button id="btnImp" class="btn b2 peq" type="button">Imprimir lista</button>
+      </div>
+      <p id="iMsg" class="msg"></p>
+    </div>
+    <div id="lista" class="lista"></div>
+  </section>
+
+  <!-- SORTEIOS -->
+  <section id="vSorteios" class="aba oculto">
+    <div class="card">
+      <h2>Cadastrar prêmio</h2>
+      <form id="fPremio" class="linha" novalidate>
+        <label style="flex:2 1 220px">Prêmio<input id="pNome" placeholder="Ex.: Kit skincare" maxlength="100"></label>
+        <label style="flex:0 1 110px">Quantidade<input id="pQtd" type="number" min="1" max="100" value="1"></label>
+        <label style="flex:1 1 180px">Parceiro (opcional)<input id="pPat" maxlength="100"></label>
+        <button class="btn" type="submit" style="flex:0 0 auto">Adicionar</button>
+      </form>
+      <p id="pMsg" class="msg" role="alert"></p>
+    </div>
+    <div class="card">
+      <h2>Sortear</h2>
+      <div class="linha" style="margin-bottom:6px">
+        <label class="chk"><input id="oPres" type="checkbox" checked> Só quem já fez check-in</label>
+        <label class="chk"><input id="oRep" type="checkbox"> A mesma pessoa pode ganhar mais de um prêmio</label>
+      </div>
+      <p class="msg" style="margin:0 0 8px">Concorrem só ingressos de <b>participante</b>. Visitantes não entram no sorteio. <span id="sPres"></span></p>
+      <div id="premios"></div>
+    </div>
+    <div class="card"><h2>Ganhadores</h2><div id="ganhadores" class="lista"></div></div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section id="vEquipe" class="aba oculto">
+    <div class="card">
+      <h2>Dar acesso</h2>
+      <form id="fMembro" class="linha" novalidate>
+        <label>Nome<input id="eNome" maxlength="80" autocomplete="off"></label>
+        <label>E-mail<input id="eEmail" type="email" autocomplete="off"></label>
+        <label style="flex:0 1 170px">Papel<select id="ePapel"><option value="recepcao">Recepção</option><option value="admin">Administradora</option></select></label>
+        <button class="btn" type="submit" style="flex:0 0 auto">Criar acesso</button>
+      </form>
+      <p class="msg"><b>Recepção:</b> valida ingressos e vê a lista. <b>Administradora:</b> tudo, inclusive sorteios e acessos. A pessoa entra com o próprio e-mail e recebe um código.</p>
+      <p id="eMsg" class="msg" role="alert"></p>
+    </div>
+    <div id="membros" class="lista"></div>
+  </section>
+</main>
+
+<div id="ganhador" class="ganhador" role="dialog" aria-modal="true" aria-labelledby="gNome">
+  <div class="gbox">
+    <div class="pr" id="gPremio"></div>
+    <div class="nome" id="gNome"></div>
+    <div class="cod" id="gCod"></div>
+    <p class="msg" id="gMsg">Chame a pessoa ao palco e confira o QR code dela.</p>
+    <div class="linha" style="margin-top:14px">
+      <button id="gOk" class="btn" type="button">Confirmar ganhador</button>
+      <button id="gAus" class="btn b2" type="button">Ausente: sortear de novo</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="/config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hora=t=>t?new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+const DEMO=new URLSearchParams(location.search).has('demo');
+const K={sessao:'aulao_eq_sessao',email:'aulao_eq_email',cache:'aulao_eq_inscritos',fila:'aulao_eq_fila'};
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},del:k=>{try{localStorage.removeItem(k)}catch(_){}}};
+let eu=null,inscritos=ls.get(K.cache,{lista:[],gerado_em:null}),filtro='todos',premiosCache=null,sorteioAtual=null;
+
+/* ---------- API (com modo treino) ---------- */
+const NOMES=['Ana Paula Dias','Beatriz Lima','Carla Mendes','Daniela Rocha','Elaine Souza','Fernanda Alves','Gabriela Costa','Helena Martins','Isabela Ramos','Juliana Pires','Karen Oliveira','Larissa Moura','Mariana Souza','Natália Gomes','Patrícia Melo','Renata Castro'];
+const demo={lista:NOMES.flatMap((n,i)=>{const c=()=>'AP-'+Math.random().toString(36).slice(2,8).toUpperCase().replace(/[IL0O1]/g,'K');const a=[{id:'d'+i,codigo:c(),tipo:'participante',titular:n,comprador:n,fone4:String(1000+i*37).slice(-4),entrada:i%3===0?new Date(Date.now()-i*6e4).toISOString():null,modo:i%3===0?'qr':null}];if(i%4===1)a.push({id:'v'+i,codigo:c(),tipo:'visitante',titular:n,comprador:n,fone4:String(1000+i*37).slice(-4),entrada:null,modo:null});return a}),
+  premios:[{id:'p1',nome:'Kit skincare',quantidade:2,patrocinador:'Parceira'},{id:'p2',nome:'Aula experimental de pilates',quantidade:3,patrocinador:'Nayara Cortez'}],sorteios:[],
+  equipe:[{id:'e1',nome:'Yasmin Menezes',email:'yasmin@exemplo.com',papel:'admin',ativo:true},{id:'e2',nome:'Recepção 1',email:'recepcao@exemplo.com',papel:'recepcao',ativo:true}]};
+async function apiDemo(acao,d){
+  await new Promise(r=>setTimeout(r,250));
+  const L=demo.lista;
+  switch(acao){
+    case 'eu':return{membro:{nome:'Yasmin (treino)',email:'treino',papel:'admin'}};
+    case 'inscritos':return{inscritos:L,gerado_em:new Date().toISOString()};
+    case 'validar':case 'entrada_manual':{const g=L.find(x=>acao==='validar'?x.codigo===d.codigo:x.id===d.id);if(!g)return{resultado:'invalido',msg:'Ingresso não encontrado'};if(g.entrada)return{resultado:'usado',msg:'Já usado às '+hora(g.entrada),titular:g.titular,tipo:g.tipo,codigo:g.codigo};g.entrada=new Date().toISOString();g.modo=acao==='validar'?'qr':'manual';return{resultado:'ok',msg:'Entrada liberada',titular:g.titular,tipo:g.tipo,codigo:g.codigo,id:g.id}}
+    case 'desfazer_entrada':{const g=L.find(x=>x.id===d.id);if(g)g.entrada=null;return{ok:true}}
+    case 'premios':return{premios:demo.premios,sorteios:demo.sorteios,presentes:L.filter(x=>x.tipo==='participante'&&x.entrada).length};
+    case 'premio_criar':demo.premios.push({id:'p'+Date.now(),nome:d.nome,quantidade:+d.quantidade||1,patrocinador:d.patrocinador});return{ok:true};
+    case 'premio_excluir':demo.premios=demo.premios.filter(p=>p.id!==d.id);return{ok:true};
+    case 'sortear':{const pr=demo.premios.find(p=>p.id===d.premio_id);const val=demo.sorteios.filter(s=>s.status==='valido');if(val.filter(s=>s.premio_id===pr.id).length>=pr.quantidade)throw new Error('Todas as unidades deste prêmio já foram sorteadas.');const c=L.filter(x=>x.tipo==='participante'&&(!d.presentes||x.entrada)&&(d.repetir||!val.some(s=>s.ingresso_id===x.id))&&!val.some(s=>s.ingresso_id===x.id&&s.premio_id===pr.id));if(!c.length)throw new Error('Não há participantes que possam ganhar com essas regras.');const g=c[crypto.getRandomValues(new Uint32Array(1))[0]%c.length];const s={id:'s'+Date.now(),premio_id:pr.id,ingresso_id:g.id,codigo:g.codigo,titular:g.titular,status:'valido',sorteado_em:new Date().toISOString()};demo.sorteios.unshift(s);return{sorteio:s}}
+    case 'sorteio_cancelar':{const s=demo.sorteios.find(x=>x.id===d.id);if(s){s.status='cancelado';s.motivo=d.motivo}return{ok:true}}
+    case 'equipe_listar':return{equipe:demo.equipe};
+    case 'equipe_criar':if(demo.equipe.some(e=>e.email===d.email))throw new Error('Este e-mail já tem acesso.');demo.equipe.push({id:'e'+Date.now(),nome:d.nome,email:d.email,papel:d.papel,ativo:true});return{ok:true};
+    case 'equipe_atualizar':{const e=demo.equipe.find(x=>x.id===d.id);Object.assign(e,'ativo'in d?{ativo:d.ativo}:{},d.papel?{papel:d.papel}:{});return{ok:true}}
+    case 'sincronizar':return{resultados:[]};
+    case 'sair':return{ok:true};
+  }
+  return{};
+}
+class SemRede extends Error{}
+async function api(acao,d={}){
+  if(DEMO)return apiDemo(acao,d);
+  let r;
+  try{r=await fetch(`${CONFIG.supabaseUrl}/functions/v1/equipe`,{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`,'x-sessao':ls.get(K.sessao,'')},body:JSON.stringify({acao,...d})})}
+  catch(e){throw new SemRede('Sem internet')}
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&!['entrar','pedir_codigo'].includes(acao)){ls.del(K.sessao);mostrarLogin('Sua sessão expirou. Entre de novo.');throw new Error(j.erro||'Sessão expirada')}
+  if(!r.ok)throw new Error(j.erro||'Falha. Tente de novo.');
+  return j;
+}
+
+/* ---------- Login ---------- */
+function mostrarLogin(msg){
+  eu=null;['quem','btnSair','abas'].forEach(i=>$(i).classList.add('oculto'));document.querySelectorAll('.aba').forEach(a=>a.classList.add('oculto'));
+  $('vLogin').classList.remove('oculto');$('lMsg').textContent=msg||'';$('lEmail').value=ls.get(K.email,'');
+}
+$('fEmail').addEventListener('submit',async e=>{e.preventDefault();const email=$('lEmail').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email)){$('lMsg').textContent='Digite um e-mail válido.';return}
+  ls.set(K.email,email);const b=e.submitter||e.target.querySelector('button');b.disabled=true;$('lMsg').textContent='Enviando…';
+  try{const r=await api('pedir_codigo',{email});$('lMsg').textContent=r.msg+' Confira também o spam.';$('fEmail').classList.add('oculto');$('fCodigo').classList.remove('oculto');$('lCodigo').focus()}catch(err){$('lMsg').textContent=err.message}b.disabled=false});
+$('lVoltar').addEventListener('click',()=>{$('fCodigo').classList.add('oculto');$('fEmail').classList.remove('oculto');$('lMsg').textContent=''});
+$('fCodigo').addEventListener('submit',async e=>{e.preventDefault();const codigo=$('lCodigo').value.replace(/\D/g,'');if(codigo.length!==6){$('lMsg').textContent='O código tem 6 números.';return}
+  try{const r=await api('entrar',{email:ls.get(K.email,''),codigo});ls.set(K.sessao,r.token);$('lCodigo').value='';entrou(r.membro)}catch(err){$('lMsg').textContent=err.message}});
+$('btnSair').addEventListener('click',async()=>{pararCam();try{await api('sair')}catch(_){}ls.del(K.sessao);ls.del(K.cache);inscritos={lista:[],gerado_em:null};mostrarLogin('Você saiu.')});
+
+function entrou(m){
+  eu=m;$('vLogin').classList.add('oculto');$('qNome').textContent=m.nome;$('qPapel').textContent=m.papel==='admin'?'Administradora':'Recepção';
+  ['quem','btnSair','abas'].forEach(i=>$(i).classList.remove('oculto'));
+  document.querySelectorAll('.soadmin').forEach(b=>b.classList.toggle('oculto',m.papel!=='admin'));
+  irPara('entrada');carregarInscritos();atualizarFaixa();
+}
+
+/* ---------- Abas ---------- */
+function irPara(aba){
+  document.querySelectorAll('#abas button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.aba===aba)));
+  document.querySelectorAll('.aba').forEach(s=>s.classList.add('oculto'));$('v'+aba[0].toUpperCase()+aba.slice(1)).classList.remove('oculto');
+  if(aba!=='entrada')pararCam();
+  if(aba==='inscritos')carregarInscritos();if(aba==='sorteios')carregarPremios();if(aba==='equipe')carregarEquipe();
+}
+document.querySelectorAll('#abas button').forEach(b=>b.addEventListener('click',()=>irPara(b.dataset.aba)));
+
+/* ---------- Sem internet: fila local ---------- */
+function atualizarFaixa(){
+  const fila=ls.get(K.fila,[]);const off=!navigator.onLine;
+  $('faixa').classList.toggle('on',off||fila.length>0);$('btnSync').classList.toggle('oculto',off||!fila.length);
+  $('faixaTxt').textContent=off?`Sem internet. Validando pela lista salva no aparelho (${inscritos.gerado_em?'atualizada às '+hora(inscritos.gerado_em):'sem lista salva'}).${fila.length?` ${fila.length} entrada(s) para enviar.`:''}`:`${fila.length} entrada(s) feitas sem internet aguardando envio.`;
+}
+async function sincronizar(){
+  const fila=ls.get(K.fila,[]);if(!fila.length||!navigator.onLine)return;
+  try{const r=await api('sincronizar',{itens:fila});ls.set(K.fila,[]);const conflitos=(r.resultados||[]).filter(x=>x.resultado!=='ok');
+    if(conflitos.length)alert(`${conflitos.length} ingresso(s) já tinham entrado por outro aparelho: `+conflitos.map(c=>c.codigo+' ('+c.titular+')').join(', '));
+    carregarInscritos()}catch(_){}
+  atualizarFaixa();
+}
+$('btnSync').addEventListener('click',sincronizar);
+addEventListener('online',()=>{atualizarFaixa();sincronizar()});addEventListener('offline',atualizarFaixa);
+setInterval(()=>{if(eu&&navigator.onLine){sincronizar();if(!$('vInscritos').classList.contains('oculto'))carregarInscritos(true)}},30000);
+
+function validarOffline(codigo){
+  const g=inscritos.lista.find(x=>x.codigo===codigo);
+  if(!g)return{resultado:'invalido',msg:'Não está na lista salva'};
+  if(g.entrada)return{resultado:'usado',msg:'Já usado às '+hora(g.entrada),titular:g.titular,tipo:g.tipo,codigo};
+  g.entrada=new Date().toISOString();g.modo='offline';ls.set(K.cache,inscritos);
+  const fila=ls.get(K.fila,[]);fila.push({codigo,em:g.entrada});ls.set(K.fila,fila);atualizarFaixa();
+  return{resultado:'ok',msg:'Entrada liberada (sem internet)',titular:g.titular,tipo:g.tipo,codigo};
+}
+
+/* ---------- Entrada ---------- */
+let leitor=null,ultimo='',ultimoEm=0;
+function mostrarRes(r){
+  const el=$('res');el.className='res on '+(r.resultado||'invalido');
+  const pul=r.tipo?`<span class="pulseira">Pulseira de ${r.tipo==='participante'?'participante':'visitante'}</span>`:'';
+  el.innerHTML=`<b>${esc(r.msg)}</b>${r.titular?`<div class="d">${esc(r.tipo==='participante'?'Participante':r.tipo==='visitante'?'Visitante':'')} · ${esc(r.titular)}</div>`:''}${r.codigo?`<div class="d mono">${esc(r.codigo)}</div>`:''}${r.resultado==='ok'?pul:''}`;
+  try{navigator.vibrate&&navigator.vibrate(r.resultado==='ok'?80:[60,60,60])}catch(_){}
+}
+async function validar(codigo,modo){
+  codigo=String(codigo||'').trim().toUpperCase();
+  if(!/^AP-[A-Z0-9]{6}$/.test(codigo)){mostrarRes({resultado:'invalido',msg:'Código inválido'});return}
+  let r;
+  if(!navigator.onLine&&!DEMO)r=validarOffline(codigo);
+  else try{r=await api('validar',{codigo,modo});const g=inscritos.lista.find(x=>x.codigo===codigo);if(g&&r.resultado==='ok'){g.entrada=new Date().toISOString();ls.set(K.cache,inscritos)}}
+  catch(e){r=e instanceof SemRede?validarOffline(codigo):{resultado:'invalido',msg:e.message}}
+  mostrarRes(r);
+}
+$('fManual').addEventListener('submit',e=>{e.preventDefault();let v=$('mCod').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(v))v='AP-'+v;validar(v,'manual');$('mCod').value=''});
+function pararCam(){if(leitor){leitor.stop().catch(()=>{}).finally(()=>{leitor.clear&&leitor.clear();leitor=null});$('btnCam').textContent='Ligar câmera'}}
+$('btnCam').addEventListener('click',async()=>{
+  if(leitor){pararCam();return}
+  if(!window.Html5Qrcode){mostrarRes({resultado:'invalido',msg:'Leitor indisponível: digite o código'});return}
+  leitor=new Html5Qrcode('scan');$('btnCam').textContent='Desligar câmera';
+  try{await leitor.start({facingMode:'environment'},{fps:10,qrbox:{width:240,height:240}},txt=>{const t=Date.now();if(txt===ultimo&&t-ultimoEm<3000)return;ultimo=txt;ultimoEm=t;validar(txt,'qr')})}
+  catch(e){leitor=null;$('btnCam').textContent='Ligar câmera';mostrarRes({resultado:'invalido',msg:'Não foi possível abrir a câmera. Libere o acesso ou digite o código.'})}
+});
+
+/* ---------- Inscritos ---------- */
+async function carregarInscritos(silencioso){
+  if(!silencioso)$('iMsg').textContent='Atualizando…';
+  try{const r=await api('inscritos');
+    const fila=ls.get(K.fila,[]);for(const f of fila){const g=r.inscritos.find(x=>x.codigo===f.codigo);if(g&&!g.entrada){g.entrada=f.em;g.modo='offline'}}
+    inscritos={lista:r.inscritos,gerado_em:r.gerado_em};ls.set(K.cache,inscritos);$('iMsg').textContent=`Lista atualizada às ${hora(r.gerado_em)} e salva neste aparelho (funciona sem internet).`}
+  catch(e){$('iMsg').textContent=inscritos.gerado_em?`Sem conexão. Mostrando a lista salva às ${hora(inscritos.gerado_em)}.`:'Sem conexão e sem lista salva neste aparelho.'}
+  desenharLista();atualizarFaixa();
+}
+function desenharLista(){
+  const L=inscritos.lista;const cont=t=>L.filter(x=>x.tipo===t).length,ent=t=>L.filter(x=>x.tipo===t&&x.entrada).length;
+  $('nums').innerHTML=`<div class="num"><b>${L.filter(x=>x.entrada).length}/${L.length}</b><span>chegaram</span></div><div class="num"><b>${ent('participante')}/${cont('participante')}</b><span>participantes</span></div><div class="num"><b>${ent('visitante')}/${cont('visitante')}</b><span>visitantes</span></div>`;
+  const q=$('busca').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const vis=L.filter(x=>(filtro==='todos'||(filtro==='faltam'&&!x.entrada)||(filtro==='entraram'&&x.entrada)||x.tipo===filtro)&&(!q||norm(x.titular).includes(q)||norm(x.comprador).includes(q)||x.codigo.toLowerCase().includes(q)||(q.length>=3&&x.fone4.includes(q))));
+  $('lista').innerHTML=vis.length?vis.map(x=>`<div class="item"><div><div class="n">${esc(x.titular)}</div><div class="s"><span class="tag ${x.tipo==='participante'?'p':'v'}">${x.tipo==='participante'?'Participante':'Visitante'}</span><span class="mono">${esc(x.codigo)}</span> · Whats final ${esc(x.fone4)}${x.entrada?` · <span class="tag e">Entrou ${hora(x.entrada)}${x.modo==='offline'?' (sem internet)':''}</span>`:''}</div></div>
+    <div class="naoimprime">${x.entrada?(eu&&eu.papel==='admin'?`<button class="btn b2 peq" type="button" data-desf="${esc(x.id)}">Desfazer</button>`:''):`<button class="btn peq" type="button" data-ent="${esc(x.id)}" data-cod="${esc(x.codigo)}">Dar entrada</button>`}</div></div>`).join(''):'<p class="msg">Ninguém encontrado.</p>';
+}
+$('busca').addEventListener('input',desenharLista);
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.f;document.querySelectorAll('.chips button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));desenharLista()}));
+$('lista').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ent){const x=inscritos.lista.find(i=>i.id===b.dataset.ent);if(!confirm(`Dar entrada para ${x.titular} (${x.tipo})?`))return;b.disabled=true;
+    let r;try{r=await api('entrada_manual',{id:b.dataset.ent})}catch(err){r=err instanceof SemRede?validarOffline(b.dataset.cod):{resultado:'invalido',msg:err.message}}
+    if(r.resultado==='ok'){x.entrada=new Date().toISOString();ls.set(K.cache,inscritos)}alert(r.msg+(r.resultado==='ok'?` · entregar pulseira de ${x.tipo}`:''));desenharLista()}
+  if(b.dataset.desf){if(!confirm('Desfazer esta entrada?'))return;try{await api('desfazer_entrada',{id:b.dataset.desf});carregarInscritos()}catch(err){alert(err.message)}}
+});
+$('btnAtual').addEventListener('click',()=>carregarInscritos());
+$('btnImp').addEventListener('click',()=>{filtro='todos';$('busca').value='';desenharLista();print()});
+$('btnCsv').addEventListener('click',()=>{
+  const lin=[['Nome','Tipo','Código','Comprador','WhatsApp (final)','Entrada']].concat(inscritos.lista.map(x=>[x.titular,x.tipo,x.codigo,x.comprador,x.fone4,x.entrada?new Date(x.entrada).toLocaleString('pt-BR'):'']));
+  const csv='﻿'+lin.map(l=>l.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='inscritos-aulao-pilates.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+
+/* ---------- Sorteios ---------- */
+async function carregarPremios(){
+  try{premiosCache=await api('premios')}catch(e){$('premios').innerHTML=`<p class="msg erro">${esc(e.message)}</p>`;return}
+  const {premios,sorteios,presentes}=premiosCache;$('sPres').textContent=`${presentes} participante(s) com check-in.`;
+  $('premios').innerHTML=premios.length?premios.map(p=>{const f=sorteios.filter(s=>s.premio_id===p.id&&s.status==='valido').length;return`<div class="premio"><div><div class="n" style="font-weight:700">${esc(p.nome)}</div><div class="s msg">${f} de ${p.quantidade} sorteado(s)${p.patrocinador?' · '+esc(p.patrocinador):''}</div></div><div style="display:flex;gap:8px"><button class="btn peq" type="button" data-sort="${esc(p.id)}" ${f>=p.quantidade?'disabled':''}>Sortear</button>${f?'':`<button class="btn b2 peq" type="button" data-exc="${esc(p.id)}" aria-label="Excluir ${esc(p.nome)}">Excluir</button>`}</div></div>`}).join(''):'<p class="msg">Nenhum prêmio cadastrado.</p>';
+  const nomeP=id=>(premios.find(p=>p.id===id)||{}).nome||'';
+  $('ganhadores').innerHTML=sorteios.length?sorteios.map(s=>`<div class="item"><div><div class="n">${esc(s.titular)}${s.status==='cancelado'?' <span class="tag v">cancelado</span>':''}</div><div class="s">${esc(nomeP(s.premio_id))} · <span class="mono">${esc(s.codigo)}</span> · ${hora(s.sorteado_em)}</div></div>${s.status==='valido'?`<button class="btn b2 peq" type="button" data-canc="${esc(s.id)}">Cancelar</button>`:''}</div>`).join(''):'<p class="msg">Ainda não houve sorteio.</p>';
+}
+$('fPremio').addEventListener('submit',async e=>{e.preventDefault();const nome=$('pNome').value.trim();if(nome.length<2){$('pMsg').textContent='Dê um nome ao prêmio.';return}
+  try{await api('premio_criar',{nome,quantidade:+$('pQtd').value||1,patrocinador:$('pPat').value});$('pNome').value='';$('pPat').value='';$('pQtd').value=1;$('pMsg').textContent='Prêmio cadastrado.';carregarPremios()}catch(err){$('pMsg').textContent=err.message}});
+async function sortear(premioId){
+  const p=premiosCache.premios.find(x=>x.id===premioId);
+  $('gPremio').textContent=p.nome;$('gCod').textContent='';$('gNome').textContent='Sorteando…';$('ganhador').classList.add('on');
+  const nomes=inscritos.lista.filter(x=>x.tipo==='participante').map(x=>x.titular);let k=0;const anim=setInterval(()=>{if(nomes.length)$('gNome').textContent=nomes[k++%nomes.length]},70);
+  try{const [r]=await Promise.all([api('sortear',{premio_id:premioId,presentes:$('oPres').checked,repetir:$('oRep').checked}),new Promise(x=>setTimeout(x,1800))]);clearInterval(anim);
+    sorteioAtual=r.sorteio;$('gNome').textContent=r.sorteio.titular;$('gCod').textContent=r.sorteio.codigo;$('gOk').focus()}
+  catch(e){clearInterval(anim);$('gNome').textContent='';$('gMsg').textContent=e.message;sorteioAtual=null}
+}
+$('premios').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sort){$('gMsg').textContent='Chame a pessoa ao palco e confira o QR code dela.';sortear(b.dataset.sort)}
+  if(b.dataset.exc&&confirm('Excluir este prêmio?')){try{await api('premio_excluir',{id:b.dataset.exc});carregarPremios()}catch(err){alert(err.message)}}});
+$('gOk').addEventListener('click',()=>{$('ganhador').classList.remove('on');carregarPremios()});
+$('gAus').addEventListener('click',async()=>{if(!sorteioAtual){$('ganhador').classList.remove('on');return}const pid=sorteioAtual.premio_id;
+  await api('sorteio_cancelar',{id:sorteioAtual.id,motivo:'ausente'}).catch(()=>{});premiosCache=await api('premios');sortear(pid)});
+$('ganhadores').addEventListener('click',async e=>{const b=e.target.closest('[data-canc]');if(!b||!confirm('Cancelar este ganhador? O prêmio volta para sorteio.'))return;await api('sorteio_cancelar',{id:b.dataset.canc,motivo:'cancelado pela equipe'}).catch(err=>alert(err.message));carregarPremios()});
+
+/* ---------- Equipe ---------- */
+async function carregarEquipe(){
+  let r;try{r=await api('equipe_listar')}catch(e){$('membros').innerHTML=`<p class="msg erro">${esc(e.message)}</p>`;return}
+  $('membros').innerHTML=r.equipe.map(m=>`<div class="item"><div><div class="n">${esc(m.nome)}${m.ativo?'':' <span class="tag v">sem acesso</span>'}</div><div class="s">${esc(m.email)} · ${m.papel==='admin'?'Administradora':'Recepção'}</div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn b2 peq" type="button" data-papel="${esc(m.id)}" data-v="${m.papel==='admin'?'recepcao':'admin'}">${m.papel==='admin'?'Tornar recepção':'Tornar admin'}</button><button class="btn ${m.ativo?'b2':''} peq" type="button" data-ativo="${esc(m.id)}" data-v="${m.ativo?'0':'1'}">${m.ativo?'Tirar acesso':'Devolver acesso'}</button></div></div>`).join('');
+}
+$('fMembro').addEventListener('submit',async e=>{e.preventDefault();const nome=$('eNome').value.trim(),email=$('eEmail').value.trim().toLowerCase();if(nome.length<2||!/^\S+@\S+\.\S+$/.test(email)){$('eMsg').textContent='Informe nome e e-mail.';return}
+  try{await api('equipe_criar',{nome,email,papel:$('ePapel').value});$('eNome').value='';$('eEmail').value='';$('eMsg').textContent=`Acesso criado. Envie para ${nome} o link desta página: ${location.origin}/equipe.html`;carregarEquipe()}catch(err){$('eMsg').textContent=err.message}});
+$('membros').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  try{if(b.dataset.papel)await api('equipe_atualizar',{id:b.dataset.papel,papel:b.dataset.v});if(b.dataset.ativo)await api('equipe_atualizar',{id:b.dataset.ativo,ativo:b.dataset.v==='1'});carregarEquipe()}catch(err){$('eMsg').textContent=err.message}});
+
+/* ---------- Início ---------- */
+if(DEMO){$('demoAviso').classList.remove('oculto');entrou({nome:'Yasmin (treino)',email:'treino',papel:'admin'})}
+else if(ls.get(K.sessao,'')){api('eu').then(r=>entrou(r.membro)).catch(e=>{if(e instanceof SemRede&&inscritos.gerado_em){entrou({nome:'(sem internet)',papel:'recepcao'})}})}
+else mostrarLogin();
+}
+</script>
+</body>
+</html>
