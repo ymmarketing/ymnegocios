@@ -42,7 +42,7 @@ export async function enviarIngressos(p: { email: string; nome: string; tipo: st
   const link = `${SITE}/ingresso.html?pedido=${p.pedido}&t=${p.token}`;
   const lista = p.codigos.map((c) => `<li style="font:700 18px monospace">${c}</li>`).join("");
   const html = `<div style="font-family:Arial,sans-serif;color:#1B2433;max-width:520px">
-    <h2 style="color:#1E3A5F;margin:0 0 8px">AULÃO PILATES · <i style="color:#B8501E">versão verão</i></h2>
+    <h2 style="color:#1E3A5F;margin:0 0 8px">AULÃO DE PILATES · <i style="color:#B8501E">edição verão</i></h2>
     <p>Olá, ${escapar(p.nome)}! Seu pagamento foi confirmado.</p>
     <p><b>Sábado, 23/01/2027</b>, chegada a partir das 7h30.</p>
     <p>${p.codigos.length > 1 ? "Seus códigos de entrada:" : "Seu código de entrada:"}</p><ul>${lista}</ul>
@@ -52,9 +52,9 @@ export async function enviarIngressos(p: { email: string; nome: string; tipo: st
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: Deno.env.get("EMAIL_FROM") ?? "Aulão Pilates <ingressos@seudominio.com.br>",
+      from: Deno.env.get("EMAIL_FROM") ?? "Aulão de Pilates <ingressos@seudominio.com.br>",
       to: [p.email],
-      subject: "Seu ingresso: Aulão Pilates - Versão Verão",
+      subject: "Seu ingresso: Aulão de Pilates - Edição Verão",
       html,
     }),
   }).catch((e) => console.error("Resend", e));

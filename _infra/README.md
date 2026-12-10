@@ -1,4 +1,4 @@
-# Aulão Pilates · Versão Verão: site de vendas
+# Aulão de Pilates · Edição Verão: site de vendas
 
 Site do evento com venda de ingressos (participante R$ 50, 100 vagas; visitante R$ 15, só acesso) e de stands (R$ 150, 15 stands), pagamento por Pix ou cartão no Asaas, ingresso com QR code por e-mail e check-in na entrada.
 

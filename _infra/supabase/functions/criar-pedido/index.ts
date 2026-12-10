@@ -55,7 +55,7 @@ Deno.serve(async (req) => {
         billingType: metodo === "pix" ? "PIX" : "CREDIT_CARD",
         value: valor / 100,
         dueDate: venc,
-        description: `Aulão Pilates - Versão Verão · ${qtd}x ${lote.nome}`,
+        description: `Aulão de Pilates - Edição Verão · ${qtd}x ${lote.nome}`,
         externalReference: ped.id,
         ...(metodo === "cartao" && site
           ? { callback: { successUrl: `${site}/ingresso.html?pedido=${ped.id}&t=${ped.token_acesso}`, autoRedirect: true } }
