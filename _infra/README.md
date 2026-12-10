@@ -1,75 +1,33 @@
 # Aulão de Pilates · Edição Verão: site de vendas
 
-Site do evento com venda de ingressos (participante R$ 50, 100 vagas; visitante R$ 15, só acesso) e de stands (R$ 150, 15 stands), pagamento por Pix ou cartão no Asaas, ingresso com QR code por e-mail e check-in na entrada.
+Site do evento com carrinho (participante R$ 50 e visitante R$ 15 na mesma compra, até 5 de cada), pagamento por Pix ou cartão no **Mercado Pago (conta da Nayara, só do evento)**, um ingresso com QR code por pessoa, enviado por e-mail (Resend), e check-in na entrada.
 
-## O que tem aqui
+## Regra de segurança (inegociável)
+A conta do Mercado Pago é da Nayara. O sistema da YM só **cria cobranças e lê pagamentos**. O código (`_shared/comum.ts`, função `mp`) tem uma lista fechada de 4 chamadas permitidas:
+`POST /v1/payments` (só Pix), `POST /checkout/preferences`, `GET /v1/payments/{id}` e `GET /v1/payments/search`.
+Reembolso, transferência, payout, saldo e dados da conta são recusados antes de sair do servidor. Reembolsos e saques: só a Nayara, no app do Mercado Pago.
+O token fica só como segredo do Supabase (nunca no site, nunca no chat). Ela pode trocar ou revogar o token quando quiser.
 
-| Parte | Arquivo | O que faz |
-| --- | --- | --- |
-| Site | `public/index.html` | Página do evento e compra em 3 passos (cadastro, pagamento, ingresso) |
-| Ingresso | `public/ingresso.html` | Mostra os QR codes do pedido (link que vai no e-mail) |
-| Check-in | `public/checkin.html` | Equipe lê o QR code com a câmera ou digita o código. Protegido por PIN |
-| Configuração | `public/config.js` | URL e chave pública do Supabase, preços exibidos |
-| Banco | `supabase/migrations/…sql` | Lotes, pedidos, ingressos, interesses de apoio, vagas e resumo de vendas |
-| Pagamento | `supabase/functions/criar-pedido` | Cria o pedido e a cobrança no Asaas (Pix ou cartão) |
-| Confirmação | `supabase/functions/webhook-asaas` | Recebe o aviso do Asaas, gera os ingressos e envia o e-mail |
-| Consulta | `supabase/functions/status-pedido` | O site confere se o Pix caiu |
-| Entrada | `supabase/functions/validar-ingresso` | Valida e dá baixa no QR code |
-| Interesses | `supabase/functions/registrar-interesse` | Lista de espera, reserva de stand e apoiadores enquanto as vendas não abrem |
+## Funções
+| Função | O que faz |
+|---|---|
+| `criar-pedido` | Valida carrinho, dados, termos e aceite de imagem; cria o pedido e o Pix (QR + copia e cola, 30 min) ou a página de cartão (até 12x) |
+| `webhook-mercadopago` | Recebe o aviso, confere a assinatura (x-signature), relê o pagamento na API, confere o valor, gera os ingressos e envia o e-mail |
+| `status-pedido` | Tela do Pix e página do ingresso consultam aqui; plano B: confere direto no Mercado Pago se o aviso atrasar |
+| `reenviar-ingresso` | Botão "Reenviar para o meu e-mail" (1 a cada 3 min, máx. 5) |
+| `validar-ingresso` | Check-in com PIN da equipe |
+| `registrar-interesse` | Lista de espera enquanto as vendas estão fechadas |
 
-Sem `supabaseUrl` no `config.js`, o site roda em **modo demonstração**. Com `vendasAbertas: false`, os botões abrem a lista de espera (salva no banco, tabela `interesses`).
-
-## Situação atual
-
-- Supabase `aulao-pilates-verao` (São Paulo) criado, com banco e funções publicados.
-- Site publicado na Vercel (projeto `aulao-pilates-verao`), vendas em lista de espera.
-- Falta: conta Asaas da Nayara, segredos das funções e `vendasAbertas: true`.
-- Visitante: 200 acessos provisórios (ajustar no banco quando souber a capacidade).
-
-## Passo a passo
-
-### 1. Supabase
-1. Criar o projeto (região São Paulo).
-2. SQL Editor → colar e rodar o arquivo de `supabase/migrations`.
-3. Ajustar os lotes com os valores decididos, por exemplo:
-   ```sql
-   update lotes set preco_centavos = 5000, quantidade = 120, ativo = true where tipo = 'participante';
-   update lotes set quantidade = 12 where tipo = 'expositor';
-   ```
-
-### 2. Asaas (conta da Nayara)
-1. Começar no **sandbox** (`https://api-sandbox.asaas.com/v3`) para testar.
-2. Integrações → gerar a chave de API.
-3. Integrações → Webhooks → URL `https://SEU-PROJETO.supabase.co/functions/v1/webhook-asaas`, com um token de autenticação à sua escolha. Eventos: `PAYMENT_RECEIVED`, `PAYMENT_CONFIRMED`, `PAYMENT_REFUNDED`, `PAYMENT_OVERDUE`, `PAYMENT_DELETED`.
-4. Minha conta → informações → cadastrar o domínio do site (o retorno do cartão só funciona com domínio cadastrado).
-
-Taxas do Asaas na tabela padrão: Pix R$ 1,99 por cobrança recebida (R$ 0,99 nos 3 primeiros meses) e cartão à vista 2,99% + R$ 0,49. Confirmar na conta dela.
-
-### 3. Segredos e funções
-```bash
-supabase link --project-ref SEU-PROJETO
-supabase secrets set ASAAS_API_KEY=... ASAAS_BASE_URL=https://api-sandbox.asaas.com/v3 \
-  ASAAS_WEBHOOK_TOKEN=... SITE_URL=https://seudominio.com.br CHECKIN_PIN=... \
-  RESEND_API_KEY=... EMAIL_FROM="Aulão Pilates <ingressos@seudominio.com.br>"
-supabase functions deploy criar-pedido status-pedido validar-ingresso registrar-interesse
-supabase functions deploy webhook-asaas --no-verify-jwt
-```
-Sem `RESEND_API_KEY`, a compra funciona e o ingresso aparece na tela, mas o e-mail não sai.
-
-### 4. Vercel
-1. Novo projeto com a pasta `public` como raiz (site estático).
-2. Preencher `public/config.js` com a URL e a chave **anon** do Supabase e o preço do participante.
-3. **Métricas:** Vercel → projeto → Analytics → Enable, e fazer um novo deploy (a ativação só vale no deploy seguinte). O script já está no site e não usa cookies.
-4. Abrir o site publicado, navegar e conferir as visitas em Vercel → projeto → Analytics.
-
-### 5. Teste completo antes de divulgar
-1. No sandbox: comprar com Pix e confirmar o pagamento pelo painel do Asaas → o ingresso tem que aparecer na tela e no e-mail.
-2. Comprar com cartão de teste → voltar para `ingresso.html` com o QR code.
-3. Abrir `/checkin.html` no celular, digitar o PIN e ler o QR code: a primeira leitura libera, a segunda avisa que já foi usado.
-4. Trocar `ASAAS_BASE_URL` para `https://api.asaas.com/v3` e a chave de produção. Repetir uma compra real de valor baixo.
+## Para abrir as vendas
+1. **Nayara** cria a conta Mercado Pago do evento (com verificação em duas etapas) e, em mercadopago.com.br/developers → Suas integrações → Criar aplicação ("Pagamentos online", "Checkout Pro" + "Checkout API"). Não ativar Payouts/Money Out.
+2. Na aplicação: **Webhooks** → URL `https://vddoeczjnvihxgjrbvtf.supabase.co/functions/v1/webhook-mercadopago`, evento **Pagamentos**. Copiar a **assinatura secreta**.
+3. Segredos no Supabase (Edge Functions → Secrets), digitados por quem tem o acesso, nunca enviados por chat:
+   `MP_ACCESS_TOKEN` (credencial de produção da aplicação), `MP_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM` (ex.: `Aulão de Pilates <ingressos@ymnegocios.com.br>`), `SUPORTE_WHATSAPP` (5531…), `SITE_URL=https://aulaopilatesverao.ymnegocios.com.br`, `CHECKIN_PIN`.
+4. Em `config.js`: `suporteWhatsApp` e `vendasAbertas: true`. Publicar.
+5. Teste real de valor baixo (1 visitante, R$ 15, Pix) → ingresso na tela e no e-mail → reembolsar pelo app do Mercado Pago.
 
 ## Acompanhar as vendas
-No SQL Editor do Supabase: `select * from resumo_vendas;` mostra vendidos, receita e entradas por lote.
+No SQL Editor do Supabase: `select * from resumo_vendas;` mostra vendidos, receita e entradas por lote. `select * from pedidos_painel;` lista os pedidos (status, itens, e-mail enviado, aceite de imagem).
 
 ## Métricas registradas
 Ferramenta: Vercel Web Analytics, sem cookies. Painel: Vercel → projeto → Analytics.
@@ -80,11 +38,11 @@ Ferramenta: Vercel Web Analytics, sem cookies. Painel: Vercel → projeto → An
 - No plano Hobby da Vercel aparecem as visitas; os eventos personalizados só aparecem no plano Pro.
 
 ## Dados pessoais (LGPD)
-- O CPF/CNPJ vai direto para o Asaas e não fica no banco do site.
+- O CPF vai direto para o Mercado Pago e não fica no banco do site.
+- O aceite dos termos e a autorização de imagem ficam gravados no pedido (`aceite_termos`, `aceite_imagem`, `versao_termos`).
 - Todas as tabelas estão fechadas para o navegador; só as funções do servidor leem e gravam.
 - O cadastro pede aceite de uso dos dados e de imagem.
 
 ## Abrir as vendas
-1. Configurar o Asaas (passo 2) e os segredos (passo 3).
-2. Em `config.js`, trocar `vendasAbertas` para `true` e publicar.
-3. Avisar a lista de espera: `select tipo, nome, whatsapp, marca from interesses order by criado_em;`
+1. Seguir "Para abrir as vendas" acima.
+2. Avisar a lista de espera: `select tipo, nome, whatsapp, marca from interesses order by criado_em;`
