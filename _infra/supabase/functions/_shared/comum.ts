@@ -1,8 +1,9 @@
 // Funções comuns às Edge Functions do Aulão de Pilates - Edição Verão.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import QRCode from "npm:qrcode@1.5.4";
+import { assuntoEmail, montarEmail } from "./email.ts";
 
-const SITE = Deno.env.get("SITE_URL") ?? "";
+export const SITE = Deno.env.get("SITE_URL") || "https://aulaopilatesverao.ymnegocios.com.br";
 export const SUPORTE = Deno.env.get("SUPORTE_WHATSAPP") ?? ""; // só dígitos, com DDI: 5531...
 
 export const cors = {
@@ -115,8 +116,6 @@ export async function emitirEEnviar(sb: SupabaseClient, ped: Pedido) {
 }
 
 // ---------- E-mail do ingresso (Resend) ----------
-const NOMES: Record<string, string> = { participante: "Participante", visitante: "Visitante" };
-
 export async function enviarIngressos(sb: SupabaseClient, ped: Pedido, ingressos: { codigo: string; tipo: string }[]) {
   const key = Deno.env.get("RESEND_API_KEY");
   if (!key) { console.error("RESEND_API_KEY ausente: e-mail não enviado", ped.id); return false; }
@@ -126,29 +125,15 @@ export async function enviarIngressos(sb: SupabaseClient, ped: Pedido, ingressos
     content: (await QRCode.toDataURL(ing.codigo, { width: 360, margin: 2 })).split(",")[1],
     content_id: `qr${i}`,
   })));
-  const cartoes = ingressos.map((ing, i) => `
-    <div style="border:2px dashed #1E3A5F;border-radius:14px;padding:16px;margin:12px 0;text-align:center">
-      <div style="font-weight:700;color:#1E3A5F">${NOMES[ing.tipo] ?? ing.tipo} · ${i + 1} de ${ingressos.length}</div>
-      <img src="cid:qr${i}" width="180" height="180" alt="QR code ${ing.codigo}" style="display:block;margin:8px auto">
-      <div style="font:700 20px monospace;letter-spacing:2px">${ing.codigo}</div>
-    </div>`).join("");
-  const suporte = SUPORTE ? `<p style="font-size:14px">Algum problema? Fale com a gente no WhatsApp: <a href="https://wa.me/${SUPORTE}">${formatarFone(SUPORTE)}</a></p>` : "";
-  const html = `<div style="font-family:Arial,sans-serif;color:#1B2433;max-width:520px;margin:auto">
-    <h2 style="color:#1E3A5F;margin:0 0 8px">AULÃO <small style="font-weight:400">de</small> PILATES · <i style="color:#B8501E">edição verão</i></h2>
-    <p>Olá, ${escapar(ped.nome)}! Seu pagamento foi confirmado. ${ingressos.length > 1 ? `Aqui estão os ${ingressos.length} ingressos do seu pedido.` : "Aqui está o seu ingresso."}</p>
-    <p><b>Sábado, 23/01/2027</b> · chegada a partir das 7h30<br>Arena Comercial · R. Américo Magalhães, 375 · Barreiro, BH</p>
-    ${cartoes}
-    <p style="text-align:center"><a href="${link}" style="background:#F2925A;color:#1B2433;padding:12px 20px;border-radius:99px;text-decoration:none;font-weight:700;display:inline-block">Abrir ingressos no celular</a></p>
-    <p style="color:#6B7280;font-size:13px">Cada QR code vale uma entrada. Mostre no celular ou impresso na recepção. Se o QR code não aparecer, use o código escrito abaixo dele.</p>
-    ${suporte}</div>`;
+  const html = montarEmail({ nome: ped.nome, ingressos, link, site: SITE, suporte: SUPORTE });
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": `ingresso-${ped.id}-${ped.emails_enviados ?? 0}` },
     body: JSON.stringify({
-      from: Deno.env.get("EMAIL_FROM") ?? "Aulão de Pilates <ingressos@ymnegocios.com.br>",
+      from: Deno.env.get("EMAIL_FROM") || "Aulão de Pilates <ingressos@ymnegocios.com.br>",
       to: [ped.email],
       ...(Deno.env.get("EMAIL_REPLY_TO") ? { reply_to: Deno.env.get("EMAIL_REPLY_TO") } : {}),
-      subject: ingressos.length > 1 ? `Seus ${ingressos.length} ingressos: Aulão de Pilates - Edição Verão` : "Seu ingresso: Aulão de Pilates - Edição Verão",
+      subject: assuntoEmail(ingressos.length),
       html,
       attachments: anexos,
     }),

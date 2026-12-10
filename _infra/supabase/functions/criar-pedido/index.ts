@@ -1,7 +1,7 @@
 // Cria o pedido (carrinho com participantes e/ou visitantes) e a cobrança no Mercado Pago.
 // Pix: devolve o QR code e o copia e cola. Cartão: devolve o link da página segura do Mercado Pago.
 // O CPF vai só para o Mercado Pago (anti-fraude); não é guardado no banco.
-import { cors, db, json, mp, soDigitos, SUPORTE } from "../_shared/comum.ts";
+import { cors, db, json, mp, SITE, soDigitos, SUPORTE } from "../_shared/comum.ts";
 
 const TIPOS = ["participante", "visitante"] as const;
 const MAX_POR_TIPO = 5;
@@ -60,7 +60,7 @@ Deno.serve(async (req) => {
     })));
     if (e2) throw e2;
 
-    const site = Deno.env.get("SITE_URL") ?? "";
+    const site = SITE;
     const aviso = `${Deno.env.get("SUPABASE_URL")}/functions/v1/webhook-mercadopago`;
     const descricao = itens.map((i) => `${i.quantidade}x ${i.tipo}`).join(" + ");
     const [primeiro, ...resto] = nome.split(/\s+/);
