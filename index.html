@@ -143,7 +143,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .prim .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .quotes{display:grid;gap:12px;margin-top:22px}.quotes blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:16px}
 .fotos1{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}.fotos1 img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block;aspect-ratio:3/4}.fotos1 img:first-child{aspect-ratio:auto}
-@media(max-width:760px){.prim .wrap{grid-template-columns:1fr}}
+.gal1{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(200px,22vw,300px);gap:12px}.gal1 img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}.gal1 .w{grid-column:span 2}
+@media(max-width:760px){.prim .wrap{grid-template-columns:1fr}.gal1{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;grid-auto-flow:dense}}
 </style>
 <section class="band prim" id="primeiro"><div class="wrap">
   <div>
@@ -160,6 +161,13 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <p style="margin-top:18px"><a class="btn b2" href="https://www.instagram.com/reel/DesMQB8ygMa/" data-ev="reel_primeiro_aulao">Ver o vídeo do primeiro aulão</a></p>
   </div>
   <div class="fotos1"><img src="img/aulao1-turma.jpg" alt="Turma do primeiro aulão reunida na areia, de braços para cima"><img src="img/aulao1-aula.jpg" alt="Nayara conduzindo o primeiro aulão na areia"></div>
+  <div class="gal1">
+    <img src="img/aulao1-nayara.jpg" alt="Nayara conduzindo os exercícios na areia">
+    <img class="w" src="img/aulao1-roda.jpg" alt="Turma de rosa em roda no início do primeiro aulão">
+    <img src="img/aulao1-prancha.jpg" alt="Participantes fazendo exercícios de pilates nas cangas">
+    <img class="w" src="img/aulao1-aquecimento.jpg" alt="Aquecimento da turma na quadra de areia">
+    <img class="w" src="img/aulao1-foto.jpg" alt="Foto oficial da turma do primeiro aulão">
+  </div>
 </div></section>
 
 <style>
