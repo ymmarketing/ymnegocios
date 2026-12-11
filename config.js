@@ -11,3 +11,12 @@ window.CONFIG = {
   vendasAbertas: false,
   suporteWhatsApp: "",
 };
+
+// Modo teste interno (só a YM usa): ?teste=ym abre o checkout mesmo com as vendas fechadas
+// e desliga as métricas neste navegador, para o teste não contar como visita.
+try {
+  if (new URLSearchParams(location.search).get("teste") === "ym") {
+    window.CONFIG.vendasAbertas = true;
+    localStorage.setItem("va-disable", "true");
+  }
+} catch (e) {}
