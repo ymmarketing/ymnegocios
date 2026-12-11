@@ -36,7 +36,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let tentativas=0;
 const H={apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`};
 const NOMES={participante:'Participante',visitante:'Visitante'};
-const sup=n=>{if(n)document.getElementById('sup').innerHTML=`Algum problema? Fale com a gente no <a href="https://wa.me/${esc(n)}" target="_blank" rel="noopener">WhatsApp de suporte</a>.`};
+const sup=n=>{if(n)document.getElementById('sup').innerHTML=`Algum problema no pagamento ou no ingresso? Chame o <a href="https://wa.me/${esc(n)}" target="_blank" rel="noopener">Suporte de pagamento no WhatsApp</a>.`};
 if(CONFIG.suporteWhatsApp)sup(CONFIG.suporteWhatsApp);
 async function carregar(){
   if(!pedido||!t){msg.textContent='Link incompleto. Use o link que chegou no seu e-mail.';return}

@@ -12,7 +12,7 @@ window.CONFIG = {
   taxaCartao: 0.0498,
   maxParcelas: 5,
   vendasAbertas: true,
-  suporteWhatsApp: "",
+  suporteWhatsApp: "5531975073862",
 };
 
 // Modo teste interno (só a YM usa): ?teste=ym abre o checkout mesmo com as vendas fechadas

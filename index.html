@@ -300,7 +300,7 @@ document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()
 $('#fechar').addEventListener('click',fechar);dlg.addEventListener('click',e=>{if(e.target===dlg)fechar()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))fechar()});
 
-const sup=()=>CONFIG.suporteWhatsApp?`<p class="sup">Algum problema? Fale com a gente no <a href="https://wa.me/${CONFIG.suporteWhatsApp}" target="_blank" rel="noopener" data-ev="suporte_whatsapp">WhatsApp de suporte</a>.</p>`:'';
+const sup=()=>CONFIG.suporteWhatsApp?`<p class="sup">Algum problema no pagamento? Chame o <a href="https://wa.me/${CONFIG.suporteWhatsApp}" target="_blank" rel="noopener" data-ev="suporte_whatsapp">Suporte de pagamento no WhatsApp</a>.</p>`:'';
 const totalItens=()=>st.itens.participante+st.itens.visitante;
 const valorTotal=()=>st.itens.participante*TIPOS.participante.preco+st.itens.visitante*TIPOS.visitante.preco;
 const precoCartao=v=>Math.ceil(Math.round(v*100)/(1-(CONFIG.taxaCartao||0)))/100;
