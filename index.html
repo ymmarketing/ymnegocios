@@ -350,7 +350,11 @@ function telaPagamento(){
   $('#gerar').addEventListener('click',()=>DEMO?mostrarPix(PIX_DEMO,null):criarPedido());
 }
 const PIX_DEMO={copiaCola:'00020126580014BR.GOV.BCB.PIX0136DEMONSTRACAO-AULAO-PILATES5204000053039865802BR5925AULAO PILATES EDICAO VERAO6014BELO HORIZONTE6304ABCD'};
-const api=(fn,opt={})=>fetch(`${CONFIG.supabaseUrl}/functions/v1/${fn}`,{...opt,headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`,...(opt.headers||{})}}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||'Falha na conexão. Tente de novo.');return j});
+const ERRO_REDE='Sua internet oscilou e o pagamento não foi gerado. Nada foi cobrado. Confira o Wi-Fi ou os dados móveis e toque em <b>Tentar de novo</b>: seus dados continuam preenchidos.';
+const chamar=(fn,opt)=>fetch(`${CONFIG.supabaseUrl}/functions/v1/${fn}`,{...opt,headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseAnonKey,Authorization:`Bearer ${CONFIG.supabaseAnonKey}`,...(opt.headers||{})}});
+const api=async(fn,opt={})=>{let r;
+  for(let t=0;t<2&&!r;t++){try{r=await chamar(fn,opt)}catch(e){if(t===0){await new Promise(ok=>setTimeout(ok,1500));continue}track('erro_conexao',{fn});const x=new Error(ERRO_REDE);x.html=true;throw x}}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||'Não foi possível concluir agora. Tente de novo em instantes.');return j};
 async function criarPedido(){
   const b=$('#gerar');b.disabled=true;b.textContent='Gerando…';
   try{
@@ -360,7 +364,7 @@ async function criarPedido(){
     try{sessionStorage.setItem('aulao_pedido',JSON.stringify({p:r.pedido,t:r.token}))}catch(_){}
     if(r.cartaoUrl){track('pagamento_cartao',{qtd:totalItens()});location.href=r.cartaoUrl;return}
     track('pix_gerado',{qtd:totalItens()});mostrarPix(r.pix,r);
-  }catch(e){$('#err').innerHTML=esc(e.message)+sup();b.disabled=false;b.textContent='Tentar de novo'}
+  }catch(e){$('#err').innerHTML=(e.html?e.message:esc(e.message))+sup();b.disabled=false;b.textContent='Tentar de novo'}
 }
 function mostrarPix(pix,r){
   const pm=$('#pm');$('#voltar')?.remove();
@@ -402,7 +406,7 @@ function telaEspera(){
   $('#fe').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
     if(!d.nome||(d.whatsapp||'').replace(/\D/g,'').length<10||!d.aceite||(exp&&(!d.marca||!d.segmento))){$('#err').textContent='Preencha os campos e o aceite.';return}
     const b=e.target.querySelector('button[type=submit]');b.disabled=true;
-    if(!DEMO){try{await api('registrar-interesse',{method:'POST',body:JSON.stringify({...d,tipo:st.tipo,aceite:true})})}catch(err){$('#err').textContent=err.message;b.disabled=false;return}}
+    if(!DEMO){try{await api('registrar-interesse',{method:'POST',body:JSON.stringify({...d,tipo:st.tipo,aceite:true})})}catch(err){$('#err').innerHTML=err.html?err.message:esc(err.message);b.disabled=false;return}}
     track('espera_registrada',{tipo:st.tipo});setStep(2);
     passo.innerHTML=`<p>Pronto! ${exp?'O interesse da sua marca foi registrado.':'Você vai receber o aviso pelo WhatsApp assim que as vendas abrirem.'}</p><button class="btn b1" type="button" id="ok">Fechar</button>`;$('#ok').addEventListener('click',fechar)});
 }
@@ -416,7 +420,7 @@ function telaApoio(){
     <p class="err" id="err" role="alert"></p><button class="btn b1" type="submit">Enviar interesse</button></form>`;
   $('#fa').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
     if(!d.marca||!d.nome||(d.whatsapp||'').replace(/\D/g,'').length<10||!d.aceite){$('#err').textContent='Preencha marca, nome, WhatsApp e o aceite.';return}
-    if(!DEMO){try{await api('registrar-interesse',{method:'POST',body:JSON.stringify({...d,tipo:'apoiador',aceite:true})})}catch(err){$('#err').textContent=err.message;return}}
+    if(!DEMO){try{await api('registrar-interesse',{method:'POST',body:JSON.stringify({...d,tipo:'apoiador',aceite:true})})}catch(err){$('#err').innerHTML=err.html?err.message:esc(err.message);return}}
     track('apoio_enviado',{forma:d.forma});setStep(2);passo.innerHTML=`<p>Recebemos o interesse de <b>${esc(d.marca)}</b>. ${DEMO?'(Modo demonstração: nada foi enviado.)':'A Nayara entra em contato pelo WhatsApp.'}</p><button class="btn b1" type="button" id="ok">Fechar</button>`;$('#ok').addEventListener('click',fechar)});
 }
 }
