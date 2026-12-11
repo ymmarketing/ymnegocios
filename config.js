@@ -11,7 +11,7 @@ window.CONFIG = {
   // Cartão: taxa do Mercado Pago repassada ao cliente (precisa ser igual à TAXA_CARTAO da função criar-pedido)
   taxaCartao: 0.0498,
   maxParcelas: 5,
-  vendasAbertas: false,
+  vendasAbertas: true,
   suporteWhatsApp: "",
 };
 
