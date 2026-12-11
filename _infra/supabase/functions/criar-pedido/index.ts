@@ -6,6 +6,11 @@ import { cors, db, json, mp, SITE, soDigitos, SUPORTE } from "../_shared/comum.t
 const TIPOS = ["participante", "visitante"] as const;
 const MAX_POR_TIPO = 5;
 const VERSAO_TERMOS = "2026-12-10";
+// Cartão: a taxa do Mercado Pago é repassada ao cliente (o valor líquido fica igual ao do Pix).
+// Juros do parcelamento (até 5x) são pagos pelo comprador, direto no Mercado Pago.
+const TAXA_CARTAO = Number(Deno.env.get("TAXA_CARTAO") ?? "0.0498");
+const MAX_PARCELAS = 5;
+const precoCartao = (centavos: number) => Math.ceil(centavos / (1 - TAXA_CARTAO));
 
 Deno.serve(async (req) => {
   let pedidoCriado: string | null = null;
@@ -46,7 +51,8 @@ Deno.serve(async (req) => {
       if ((vagas ?? 0) < qtd[t]) return json({ erro: `Não há ingressos de ${t} suficientes. Restam ${Math.max(vagas ?? 0, 0)}.` }, 409);
       itens.push({ lote, tipo: t, quantidade: qtd[t] });
     }
-    const valor = itens.reduce((s, i) => s + i.lote.preco_centavos * i.quantidade, 0);
+    const unit = (c: number) => (metodo === "cartao" ? precoCartao(c) : c);
+    const valor = itens.reduce((s, i) => s + unit(i.lote.preco_centavos) * i.quantidade, 0);
 
     const { data: ped, error } = await sb.from("pedidos").insert({
       lote_id: null, tipo: "carrinho", quantidade: total, valor_centavos: valor, metodo,
@@ -56,7 +62,7 @@ Deno.serve(async (req) => {
     if (error) throw error;
     pedidoCriado = ped.id;
     const { error: e2 } = await sb.from("pedido_itens").insert(itens.map((i) => ({
-      pedido_id: ped.id, lote_id: i.lote.id, tipo: i.tipo, quantidade: i.quantidade, preco_centavos: i.lote.preco_centavos,
+      pedido_id: ped.id, lote_id: i.lote.id, tipo: i.tipo, quantidade: i.quantidade, preco_centavos: unit(i.lote.preco_centavos),
     })));
     if (e2) throw e2;
 
@@ -85,7 +91,7 @@ Deno.serve(async (req) => {
     const pref = await mp("POST", "/checkout/preferences", {
       items: itens.map((i) => ({
         id: i.tipo, title: `Aulão de Pilates - ${i.tipo === "participante" ? "Participante" : "Visitante"}`,
-        quantity: i.quantidade, unit_price: i.lote.preco_centavos / 100, currency_id: "BRL",
+        quantity: i.quantidade, unit_price: unit(i.lote.preco_centavos) / 100, currency_id: "BRL",
       })),
       payer: { email, name: primeiro, surname: resto.join(" "), identification: { type: "CPF", number: cpf } },
       external_reference: ped.id,
@@ -93,7 +99,7 @@ Deno.serve(async (req) => {
       statement_descriptor: "AULAOPILATES",
       payment_methods: {
         excluded_payment_types: [{ id: "ticket" }, { id: "atm" }, { id: "bank_transfer" }, { id: "debit_card" }, { id: "prepaid_card" }],
-        installments: 12,
+        installments: MAX_PARCELAS,
       },
       back_urls: site ? {
         success: `${site}/ingresso.html?pedido=${ped.id}&t=${ped.token_acesso}`,

@@ -8,6 +8,9 @@ window.CONFIG = {
   precoVisitante: 15,
   precoStand: 150,
   maxPorCompra: 5,
+  // Cartão: taxa do Mercado Pago repassada ao cliente (precisa ser igual à TAXA_CARTAO da função criar-pedido)
+  taxaCartao: 0.0498,
+  maxParcelas: 5,
   vendasAbertas: false,
   suporteWhatsApp: "",
 };

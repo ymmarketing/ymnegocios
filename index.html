@@ -238,7 +238,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <details><summary>Qual a diferença entre participante e visitante?</summary><p>O participante faz o aulão e a aula coletiva, recebe o kit de boas-vindas, toma o café da manhã e concorre aos sorteios. O visitante acompanha o evento, visita os stands e toma o café da manhã no horário do café, sem kit, aulas ou sorteios.</p></details>
   <details><summary>Posso comprar para outras pessoas?</summary><p>Pode. Na mesma compra você escolhe quantos ingressos de participante e de visitante quiser (até 5 de cada). Sai um QR code para cada pessoa, e todos chegam no e-mail de quem comprou.</p></details>
   <details><summary>Paguei e não recebi o e-mail. E agora?</summary><p>Os ingressos aparecem na tela logo que o pagamento é confirmado e ficam salvos no link da página do ingresso. Confira a caixa de spam e promoções. Na página do ingresso há um botão para reenviar o e-mail. Se ainda assim não chegar, fale com a gente pelo WhatsApp de suporte.</p></details>
-  <details><summary>Quais as formas de pagamento?</summary><p>Pix, com confirmação na hora, ou cartão de crédito em até 12x, na página segura do Mercado Pago. Este site não recebe nem guarda os dados do seu cartão.</p></details>
+  <details><summary>Quais as formas de pagamento?</summary><p>Pix, com confirmação na hora, ou cartão de crédito em até 5x, na página segura do Mercado Pago. No cartão, o valor inclui a taxa da operadora e os juros do parcelamento, que aparecem antes de você confirmar. Este site não recebe nem guarda os dados do seu cartão.</p></details>
 </div></section>
 
 <style>
@@ -303,6 +303,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.conta
 const sup=()=>CONFIG.suporteWhatsApp?`<p class="sup">Algum problema? Fale com a gente no <a href="https://wa.me/${CONFIG.suporteWhatsApp}" target="_blank" rel="noopener" data-ev="suporte_whatsapp">WhatsApp de suporte</a>.</p>`:'';
 const totalItens=()=>st.itens.participante+st.itens.visitante;
 const valorTotal=()=>st.itens.participante*TIPOS.participante.preco+st.itens.visitante*TIPOS.visitante.preco;
+const precoCartao=v=>Math.ceil(Math.round(v*100)/(1-(CONFIG.taxaCartao||0)))/100;
+const valorCartao=()=>st.itens.participante*precoCartao(TIPOS.participante.preco)+st.itens.visitante*precoCartao(TIPOS.visitante.preco);
 const resumo=()=>['participante','visitante'].filter(k=>st.itens[k]).map(k=>`${st.itens[k]}× ${TIPOS[k].nome}`).join(' + ');
 const TERMOS=`<div class="termos" tabindex="0"><p><b>Termos da compra.</b> Cada ingresso é individual e vale uma entrada no Aulão de Pilates - Edição Verão, em 23/01/2027, na Arena Comercial (Barreiro, BH). O ingresso de participante inclui o aulão, a aula coletiva surpresa, o kit de boas-vindas, o café da manhã e os sorteios. O de visitante inclui acesso ao evento e o café da manhã, sem aulas, kit ou sorteios. Cancelamento com reembolso integral em até 7 dias após a compra, desde que antes do evento. Seus dados (nome, e-mail e WhatsApp) são usados só para emitir o ingresso e enviar avisos do evento.</p>
 <p><b>Autorização de uso de imagem.</b> Autorizo, de forma gratuita e por prazo indeterminado, a captação e o uso da minha imagem e voz, e das pessoas incluídas nesta compra, em fotos e vídeos feitos durante o evento, para divulgação nas redes sociais, site e materiais da Nayara Cortez e dos parceiros do evento, sem fins de venda da imagem em si.</p></div>`;
@@ -334,15 +336,16 @@ function telaDados(){
 
 function telaPagamento(){
   setStep(1);st.metodo=st.metodo||'pix';
-  passo.innerHTML=`<div class="sum"><span>${esc(resumo())}</span><span>${esc(brl(valorTotal()))}</span></div>
-    <div class="pay" role="group" aria-label="Forma de pagamento"><button type="button" data-m="pix" aria-pressed="${st.metodo==='pix'}">Pix</button><button type="button" data-m="cartao" aria-pressed="${st.metodo==='cartao'}">Cartão de crédito</button></div>
+  const vPix=valorTotal(),vCartao=valorCartao();
+  passo.innerHTML=`<div class="sum"><span>${esc(resumo())}</span><span>${esc(brl(st.metodo==='cartao'?vCartao:vPix))}</span></div>
+    <div class="pay" role="group" aria-label="Forma de pagamento"><button type="button" data-m="pix" aria-pressed="${st.metodo==='pix'}">Pix · ${esc(brl(vPix))}</button><button type="button" data-m="cartao" aria-pressed="${st.metodo==='cartao'}">Cartão · ${esc(brl(vCartao))}</button></div>
     <div id="pm"></div><p style="margin-top:10px"><button class="btn b2" type="button" id="voltar" style="min-height:40px">Voltar e alterar</button></p>`;
   passo.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{st.metodo=b.dataset.m;telaPagamento()}));
   $('#voltar').addEventListener('click',telaDados);
   const pm=$('#pm');
   pm.innerHTML=st.metodo==='pix'
     ?`<p style="margin:16px 0">Ao gerar o Pix, você recebe o QR code e o código copia e cola. A confirmação é automática e os ingressos aparecem aqui e chegam no seu e-mail.</p><button class="btn b1" type="button" id="gerar">Gerar Pix</button>`
-    :`<p style="margin:16px 0">O pagamento com cartão é feito na página segura do Mercado Pago, em até 12x. Este site não recebe nem guarda dados do cartão. Depois do pagamento, você volta para cá e recebe os ingressos no e-mail.</p><button class="btn b1" type="button" id="gerar">Pagar com cartão</button>`;
+    :`<p style="margin:16px 0">No cartão de crédito, o valor inclui a taxa da operadora, e você pode parcelar em até ${CONFIG.maxParcelas||5}x (os juros do parcelamento aparecem na página do Mercado Pago antes de confirmar). O pagamento é feito na página segura do Mercado Pago. Este site não recebe nem guarda dados do cartão. Depois do pagamento, você volta para cá e recebe os ingressos no e-mail.</p><button class="btn b1" type="button" id="gerar">Pagar com cartão</button>`;
   pm.insertAdjacentHTML('beforeend','<p class="err" id="err" role="alert"></p>');
   $('#gerar').addEventListener('click',()=>DEMO?mostrarPix(PIX_DEMO,null):criarPedido());
 }
