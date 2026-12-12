@@ -64,7 +64,13 @@ Deno.serve(async (req) => {
     const { error: e2 } = await sb.from("pedido_itens").insert(itens.map((i) => ({
       pedido_id: ped.id, lote_id: i.lote.id, tipo: i.tipo, quantidade: i.quantidade, preco_centavos: unit(i.lote.preco_centavos),
     })));
-    if (e2) throw e2;
+    if (e2) {
+      if (String(e2.message ?? "").startsWith("ESGOTADO")) {
+        await sb.from("pedidos").update({ status: "cancelado" }).eq("id", ped.id);
+        return json({ erro: "Os ingressos esgotaram enquanto você finalizava a compra. Nada foi cobrado." }, 409);
+      }
+      throw e2;
+    }
 
     const site = SITE;
     const aviso = `${Deno.env.get("SUPABASE_URL")}/functions/v1/webhook-mercadopago`;
