@@ -4,7 +4,7 @@
 window.CONFIG = {
   supabaseUrl: "https://vddoeczjnvihxgjrbvtf.supabase.co",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZkZG9lY3pqbnZpaHhnanJidnRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDM2NzIsImV4cCI6MjExMjQxOTY3Mn0.7lHHchLi2sZm2X2ujG8O82_G9aDfuTN7bcLmJzbV4Uc",
-  precoParticipante: 50,
+  precoParticipante: 59.90,
   precoVisitante: 15,
   precoStand: 150,
   maxPorCompra: 5,

@@ -1,6 +1,6 @@
 # Aulão de Pilates · Edição Verão: site de vendas
 
-Site do evento com carrinho (participante R$ 50 e visitante R$ 15 na mesma compra, até 5 de cada), pagamento por Pix ou cartão no **Mercado Pago (conta da Nayara, só do evento)**, um ingresso com QR code por pessoa, enviado por e-mail (Resend), e check-in na entrada.
+Site do evento com carrinho (participante R$ 59,90 e visitante R$ 15 na mesma compra, até 5 de cada), pagamento por Pix ou cartão no **Mercado Pago (conta da Nayara, só do evento)**, um ingresso com QR code por pessoa, enviado por e-mail (Resend), e check-in na entrada.
 
 ## Regra de segurança (inegociável)
 A conta do Mercado Pago é da Nayara. O sistema da YM só **cria cobranças e lê pagamentos**. O código (`_shared/comum.ts`, função `mp`) tem uma lista fechada de 4 chamadas permitidas:
