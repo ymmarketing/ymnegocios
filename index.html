@@ -105,7 +105,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:760px){.prog .wrap{grid-template-columns:1fr}.prog li{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="band prog" id="programacao"><div class="wrap">
-  <div><h2>Programação <em>da manhã</em></h2><p style="color:var(--soft);margin-top:16px">Não se esqueça: protetor solar, roupa confortável, óculos de sol ou boné. A garrafinha de água é por nossa conta e o tatame também.</p><p style="color:var(--soft)">Você não precisa ser pilateiro para participar: o aulão é para todos os níveis.</p></div>
+  <div><h2>Programação <em>da manhã</em></h2><p style="color:var(--soft);margin-top:16px">Não se esqueça: protetor solar, roupa confortável, óculos de sol ou boné. A garrafinha de água é por nossa conta, e o tapete personalizado é brinde para quem tem ingresso de participante.</p><p style="color:var(--soft)">Você não precisa ser pilateiro para participar: o aulão é para todos os níveis.</p></div>
   <div>
     <ol>
       <li><time>7h30</time><div><b>Boas-vindas e recepção</b><span>Check-in pelo QR code e entrega do kit de boas-vindas</span></div></li>
@@ -182,7 +182,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <div>
     <h2>Um campo inteiro <em>pra você se mexer</em></h2>
     <p style="color:var(--soft);margin-top:16px">O aulão acontece na Arena Comercial, no Barreiro: um campo de grama sintética com espaço de sobra, céu aberto e área para os stands.</p>
-    <ul><li>Grama sintética: não se preocupe, teremos tatame personalizado para o seu conforto</li><li>Ao ar livre: boné, óculos de sol e protetor solar</li><li>R. Américo Magalhães, 375 – Barreiro, Belo Horizonte – MG · <a href="https://www.google.com/maps/search/?api=1&amp;query=R.+Am%C3%A9rico+Magalh%C3%A3es%2C+375+-+Barreiro%2C+Belo+Horizonte+-+MG" data-ev="mapa">ver no mapa</a></li></ul>
+    <ul><li>Grama sintética: não se preocupe, teremos tapete personalizado para o seu conforto, e ele é seu de brinde (ingresso de participante)</li><li>Ao ar livre: boné, óculos de sol e protetor solar</li><li>R. Américo Magalhães, 375 – Barreiro, Belo Horizonte – MG · <a href="https://www.google.com/maps/search/?api=1&amp;query=R.+Am%C3%A9rico+Magalh%C3%A3es%2C+375+-+Barreiro%2C+Belo+Horizonte+-+MG" data-ev="mapa">ver no mapa</a></li></ul>
   </div>
   <div class="pics"><img src="img/campo.jpg" alt="Vista do campo de grama sintética da Arena Comercial"><img src="img/campo-escanteio.jpg" alt="Canto do campo com marcação branca e alambrado azul"></div>
 </div></section>
@@ -203,7 +203,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <p style="color:#E3F1E7;margin-top:12px;max-width:40em">Pagamento por Pix ou cartão, direto na conta da organização. O ingresso chega no seu e-mail com um QR code para a entrada.</p>
   <div class="cards">
     <article class="tk main"><span class="tag">Lote 1</span><h3>Participante</h3><div class="pr" id="prPart">R$ 59,90 <small>por pessoa</small></div>
-      <ul><li>Aulão de pilates e aula coletiva surpresa</li><li>Kit de boas-vindas</li><li>Café da manhã</li><li>Participação nos sorteios</li><li>Pulseira de participante</li></ul>
+      <ul><li>Aulão de pilates e aula coletiva surpresa</li><li><b>Tapete personalizado de brinde</b>: é seu, leva para casa</li><li>Kit de boas-vindas</li><li>Café da manhã</li><li>Participação nos sorteios</li><li>Pulseira de participante</li></ul>
       <button class="btn b1" type="button" data-buy="participante" data-ev="escolha_participante">Comprar ingresso</button></article>
     <article class="tk"><span class="tag">Acompanhante</span><h3>Visitante</h3><div class="pr">R$ 15 <small>acesso ao evento</small></div>
       <ul><li>Acesso ao evento e aos stands</li><li>Café da manhã no horário do café (10h15)</li><li>Para quem vem acompanhar um participante do aulão</li><li>Não inclui kit de boas-vindas, participação nas aulas nem sorteios</li><li>Pulseira de visitante</li></ul>
@@ -227,6 +227,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <div class="pl"><div class="lg"><img src="img/parc-barreiro-mulher.webp" alt="Logo Barreiro Mulher" loading="lazy"></div><b>Barreiro Mulher</b><span>Comunidade</span></div>
     <div class="pl"><div class="lg"><img src="img/parc-rose-menezes.webp" alt="Logo Rose Menezes Moda Feminina" loading="lazy"></div><b>Rose Menezes</b><span>Moda feminina</span></div>
     <div class="pl"><div class="lg"><img src="img/parc-wf-redes.webp" alt="Logo WF Redes Internet" loading="lazy"></div><b>WF Redes</b><span>Internet</span></div>
+    <div class="pl"><div class="lg"><img src="img/parc-pri-moda-fitness.webp" alt="Logo PRI Moda Fitness" loading="lazy"></div><b>PRI Moda Fitness</b><span>Moda fitness</span></div>
   </div>
 </div></section>
 
@@ -288,7 +289,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 /* Configuração. Com supabaseUrl vazio, o site roda em modo demonstração (nada é cobrado nem salvo). */
 const CONFIG=window.CONFIG;
 const DEMO=!CONFIG.supabaseUrl;
-const TIPOS={participante:{nome:'Participante',preco:CONFIG.precoParticipante,info:'Aulão, aula surpresa, kit, café e sorteios'},visitante:{nome:'Visitante',preco:CONFIG.precoVisitante,info:'Acompanhante: acesso e café (sem aulas, kit e sorteios)'},expositor:{nome:'Stand de expositor',preco:CONFIG.precoStand},apoiador:{nome:'Apoiador',preco:null}};
+const TIPOS={participante:{nome:'Participante',preco:CONFIG.precoParticipante,info:'Aulão, aula surpresa, tapete de brinde, kit, café e sorteios'},visitante:{nome:'Visitante',preco:CONFIG.precoVisitante,info:'Acompanhante: acesso e café (sem aulas, kit e sorteios)'},expositor:{nome:'Stand de expositor',preco:CONFIG.precoStand},apoiador:{nome:'Apoiador',preco:null}};
 const $=s=>document.querySelector(s);const qr=(el,text,size)=>{try{new QRCode(el,{text,width:size,height:size})}catch(e){el.textContent='QR code indisponível: use o código abaixo.'}};const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v==null?'a definir':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 if(!CONFIG.vendasAbertas){document.querySelectorAll('[data-buy=participante],[data-buy=visitante]').forEach(b=>b.textContent='Avisar quando abrir');document.querySelectorAll('.tk [data-buy=expositor]').forEach(b=>b.textContent='Reservar interesse');document.querySelector('.ing p').textContent='As vendas abrem em breve. Deixe seu contato e avisamos você pelo WhatsApp assim que o link de pagamento estiver no ar.'}
